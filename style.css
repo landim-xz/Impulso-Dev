@@ -2616,3 +2616,9 @@ button:focus-visible {
   .flutuante-1 { top: -14px; left: 0; }
   .flutuante-2 { bottom: -14px; right: 0; }
 }
+
+/* Selo do cartao de conversa fora do cabecalho no celular */
+@media (max-width: 640px) {
+  .flutuante-1 { top: -34px; left: 6px; }
+  .hero-visual { margin-top: 28px; }
+}

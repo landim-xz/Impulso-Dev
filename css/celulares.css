@@ -1473,3 +1473,19 @@ main {
     transform: none;
   }
 }
+/* ===== Pacote mobile: toque, contorno e otimizacao (mesma cara) ===== */
+* { -webkit-tap-highlight-color: transparent; }
+a:focus, button:focus { outline: none; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 3px;
+}
+.barra-rolagem { z-index: 40; }
+@media (max-width: 768px) {
+  :root {
+    --blur-vidro: blur(10px) saturate(145%);
+    --blur-vidro-forte: blur(14px) saturate(155%);
+  }
+  body::after { display: none; }
+  .secao { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+}

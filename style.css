@@ -2599,3 +2599,10 @@ button:focus-visible {
     animation-duration: 60s;
   }
 }
+
+@media (max-width: 640px) {
+  .topo-interno { flex-wrap: nowrap; }
+  .logo { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+  .tema-toggle { flex-shrink: 0; }
+  .topo-acoes { flex-shrink: 0; gap: 8px; }
+}

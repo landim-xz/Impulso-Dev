@@ -4,8 +4,8 @@
    ========================================================================== */
 
 window.IMPULSO_SUPABASE = {
-  URL: 'https://SEU-PROJETO.supabase.co',
-  ANON_KEY: 'SUA-CHAVE-ANON-PUBLICA-AQUI',
+  URL: 'https://dxaqwnxcvrzbodcpcbes.supabase.co',
+  ANON_KEY: 'sb_publishable_4HgLt16WDV4Ly1-msL5RgQ_zp0B65X5',
   BUCKET_PRODUTOS: 'produtos',
   SLUG_PADRAO: 'vibe-urbana',
 

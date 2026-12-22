@@ -1,0 +1,202 @@
+/* ==========================================================================
+   IMPULSO DEV | BARRA SUPERIOR COMPARTILHADA DAS PAGINAS DE DEMONSTRACAO
+   Usada em: moda.html, estetica.html e celulares.html
+   Cada pagina pode personalizar --demo-acento, --demo-acento-borda e --demo-bg
+   ========================================================================== */
+
+:root {
+  --altura-barra-demo: 58px;
+  --demo-bg: rgba(7, 9, 22, 0.84);
+  --demo-borda: rgba(255, 255, 255, 0.12);
+  --demo-texto: #f4f2f8;
+  --demo-texto-sec: #b6b1cc;
+  --demo-acento: #7c3aed;
+  --demo-acento-suave: rgba(124, 58, 237, 0.34);
+  --demo-acento-borda: rgba(196, 181, 253, 0.42);
+  --demo-curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --demo-t-rapido: 180ms;
+  --demo-t-base: 280ms;
+}
+
+body.modo-adaptativo {
+  --demo-t-rapido: 90ms;
+  --demo-t-base: 140ms;
+}
+
+.barra-demo {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  min-height: var(--altura-barra-demo);
+  display: flex;
+  align-items: center;
+  background: var(--demo-bg);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border-bottom: 1px solid var(--demo-borda);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px -14px rgba(0, 0, 0, 0.65);
+}
+
+.barra-demo-conteudo {
+  width: min(100% - 32px, 1140px);
+  margin-inline: auto;
+  padding: 9px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Link de retorno para a landing principal da Impulso Dev */
+.barra-demo-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--demo-texto);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--demo-t-rapido) var(--demo-curva),
+    border-color var(--demo-t-rapido) var(--demo-curva),
+    transform var(--demo-t-rapido) var(--demo-curva);
+}
+
+.barra-demo-voltar svg {
+  flex-shrink: 0;
+  transition: transform var(--demo-t-rapido) var(--demo-curva);
+}
+
+.barra-demo-voltar:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--demo-acento-borda);
+}
+
+.barra-demo-voltar:hover svg {
+  transform: translateX(-3px);
+}
+
+.barra-demo-voltar:active {
+  transform: scale(0.97);
+}
+
+.barra-demo-voltar:focus-visible,
+.barra-demo-links a:focus-visible {
+  outline: 2px solid var(--demo-acento-borda);
+  outline-offset: 2px;
+}
+
+/* Capsula segmentada de navegacao entre os 3 modelos */
+.barra-demo-links {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.barra-demo-links::-webkit-scrollbar {
+  display: none;
+}
+
+.barra-demo-links a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--demo-texto-sec);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--demo-t-rapido) var(--demo-curva),
+    background var(--demo-t-rapido) var(--demo-curva),
+    border-color var(--demo-t-rapido) var(--demo-curva);
+}
+
+.barra-demo-links a:hover,
+.barra-demo-links a.atual {
+  color: #ffffff;
+}
+
+/* Fallback ativo caso a pilula deslizante via JS nao esteja ativa */
+.barra-demo-links:not(.com-pilula) a.atual {
+  background: var(--demo-acento-suave);
+  border: 1px solid var(--demo-acento-borda);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Pilula deslizante compartilhada (Sliding Tab Pill) */
+.demo-pilula {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  background: var(--demo-acento-suave);
+  border: 1px solid var(--demo-acento-borda);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 14px -4px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Responsividade */
+@media (max-width: 780px) {
+  :root {
+    --altura-barra-demo: 98px;
+  }
+
+  .barra-demo-conteudo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .barra-demo-voltar {
+    align-self: flex-start;
+    min-height: 36px;
+  }
+
+  .barra-demo-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .barra-demo-links a {
+    min-height: 36px;
+    padding: 6px 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-demo-voltar,
+  .barra-demo-voltar svg,
+  .barra-demo-links a,
+  .demo-pilula {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -3,18 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vibe Urbana Moda — Vitrine de Natal | Modelo Impulso Dev</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Vibe Urbana Moda | Vitrine de Natal | Modelo Impulso Dev</title>
+  <meta name="description" content="Presentes e looks de Natal com entrega rápida no seu bairro. Escolha o tamanho e reserve direto no WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/barra-demo.css">
+  <link rel="stylesheet" href="css/moda.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/vitrine-dinamica.js" defer></script>
 </head>
-<body class="tema-moda">
+<body class="tema-moda" data-loja-slug="vibe-urbana">
+
+  <div class="fundo" aria-hidden="true">
+    <span class="brilho brilho-1"></span>
+    <span class="brilho brilho-2"></span>
+    <span class="brilho brilho-3"></span>
+    <span class="grade"></span>
+  </div>
 
   <div class="barra-demo">
-    <div class="container barra-demo-conteudo">
+    <div class="barra-demo-conteudo">
       <a href="index.html" class="barra-demo-voltar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
         Voltar para Impulso Dev
       </a>
-      <div class="barra-demo-links">
+      <div class="barra-demo-links com-pilula" id="barra-demo-links">
+        <span class="demo-pilula" aria-hidden="true"></span>
         <a href="moda.html" class="atual">Moda Local</a>
         <a href="estetica.html">Estética &amp; Barbearia</a>
         <a href="celulares.html">Assistência &amp; Acessórios</a>
@@ -22,16 +38,17 @@
     </div>
   </div>
 
-  <header class="cabecalho">
-    <div class="container cabecalho-conteudo">
+  <header class="cabecalho" id="cabecalho-loja">
+    <div class="container cabecalho-conteudo vidro">
       <a href="#vitrine" class="logo">
         <span class="logo-icone" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
         </span>
-        Vibe Urbana Moda
+        <span data-loja-nome>Vibe Urbana Moda</span>
       </a>
 
       <nav aria-label="Menu da loja">
@@ -41,9 +58,11 @@
         </ul>
       </nav>
 
-      <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20ver%20os%20presentes%20de%20Natal%20da%20Vibe%20Urbana." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-        Comprar no Zap
-      </a>
+      <div class="cabecalho-acoes">
+        <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20ver%20os%20presentes%20de%20Natal%20da%20Vibe%20Urbana." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-topo" data-loja-whatsapp data-whatsapp-msg="Olá! Quero ver as ofertas de Natal da loja." data-pulso>
+          <span class="btn-texto">Comprar no Zap</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -51,167 +70,133 @@
     <section class="hero">
       <div class="container hero-flex">
         <div class="hero-texto">
-          <span class="badge-natal">Natal Premiado • Até 40% OFF</span>
-          <h1>Presentes e looks de <span>Natal</span> com entrega rápida no seu bairro</h1>
-          <p>
-            Escolha seu presente direto na nossa vitrine promocional, confira os tamanhos disponíveis e finalize seu pedido em 1 clique no WhatsApp — sem fila e sem demora.
+          <span class="badge-natal vidro" data-loja-selo>
+            Natal Premiado | Até 40% OFF
+          </span>
+          <h1 data-loja-titulo>Presentes e looks de Natal com entrega rápida no seu bairro</h1>
+          <p data-loja-subtitulo>
+            Escolha seu presente direto na nossa vitrine promocional, confira os tamanhos disponíveis e finalize seu pedido em 1 clique no WhatsApp, sem fila e sem demora.
           </p>
 
           <div class="urgencia-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            Ofertas válidas até 24/12 ou enquanto durarem os estoques
+            <span data-loja-urgencia>Ofertas válidas até 24/12 ou enquanto durarem os estoques</span>
           </div>
 
           <div class="hero-acoes">
-            <a href="#vitrine" class="btn btn-primario">Ver vitrine de ofertas</a>
-            <a href="#vantagens" class="btn btn-secundario">Política de troca de Natal</a>
+            <a href="#vitrine" class="btn btn-primario btn-grande" data-magnetico>
+              <span class="btn-texto">Ver vitrine de ofertas</span>
+            </a>
+            <a href="#vantagens" class="btn btn-secundario btn-grande">
+              <span class="btn-texto">Política de troca de Natal</span>
+            </a>
           </div>
         </div>
 
-        <aside class="hero-card-destaque">
+        <aside class="hero-card-destaque vidro">
           <span class="tag-secao">Facilidade de Fim de Ano</span>
           <h3>Comprou, embalou, presenteou</h3>
           <ul class="lista-itens">
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="check-item" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
               Embalagem de presente grátis em todos os pedidos
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="check-item" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
               Entrega no mesmo dia via motoboy local
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="check-item" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
               Troca estendida até 10 de janeiro
             </li>
           </ul>
+          <div class="hero-card-rodape">
+            <span>Atendimento rápido</span>
+            <strong>Retirada ou motoboy hoje</strong>
+          </div>
         </aside>
       </div>
     </section>
 
     <section id="vitrine" class="secao secao-alt">
       <div class="container">
-        <div class="secao-cabecalho">
-          <span class="tag-secao">Vitrine Relâmpago de Natal</span>
-          <h2>Peças em oferta pronta-entrega</h2>
-          <p>Clique no botão do produto escolhido para reservar diretamente pelo WhatsApp.</p>
+        <div class="vitrine-topo">
+          <div class="secao-cabecalho">
+            <span class="tag-secao">Vitrine Relâmpago de Natal</span>
+            <h2>Peças em oferta pronta-entrega</h2>
+            <p>Escolha o tamanho ou variação e clique no botão para reservar direto no WhatsApp com a mensagem pronta.</p>
+          </div>
         </div>
 
-        <div class="cards-flex">
-          <article class="card">
-            <div class="card-media">
+        <div data-vitrine-filtros></div>
+
+        <div class="cards-flex" data-vitrine-grid>
+          <article class="card vidro">
+            <div class="card-media visivel">
               <span class="badge-desconto">-37% OFF</span>
-                <img src="img/camisa-oversized.jpg" alt="Camiseta Oversized Algodão 30.1">
+              <img src="img/camisa-oversized.jpg" alt="Camiseta Oversized Algodão 30.1">
             </div>
             <div class="card-conteudo">
               <h3>Camiseta Oversized Algodão 30.1</h3>
               <p>Cores: Preta, Off-White e Vinho Natalino. Caimento moderno e confortável.</p>
-              <span class="card-info">Tamanhos: P, M, G, GG</span>
-              <div class="precos">
-                <del class="preco-antigo">R$ 129,90</del>
-                <span class="preco-novo">R$ 79,90</span>
+              <div class="precos-linha">
+                <div class="precos">
+                  <del class="preco-antigo">R$ 129,90</del>
+                  <span class="preco-novo">R$ 79,90</span>
+                </div>
               </div>
             </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20comprar%20a%20Camiseta%20Oversized%20da%20oferta%20de%20Natal%20por%20R$%2079,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Reservar no WhatsApp
+            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20reservar%20a%20Camiseta%20Oversized%20Algod%C3%A3o%2030.1%20por%20R%24%2079%2C90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full" data-pulso>
+              <span class="btn-texto">Pedir no WhatsApp</span>
             </a>
           </article>
 
-          <article class="card card-destaque">
-            <div class="card-media">
+          <article class="card card-destaque vidro">
+            <div class="card-media visivel">
               <span class="badge-desconto">-33% OFF</span>
-                <img src="img/tenis-casual.jpg" alt="Tênis Casual Urbano Confort">
+              <img src="img/tenis-casual.jpg" alt="Tênis Casual Urbano Confort">
             </div>
             <div class="card-conteudo">
               <h3>Tênis Casual Urbano Confort</h3>
               <p>Solado leve e acabamento premium. Um dos presentes mais pedidos do Natal.</p>
-              <span class="card-info">Numeração: 36 ao 43</span>
-              <div class="precos">
-                <del class="preco-antigo">R$ 269,90</del>
-                <span class="preco-novo">R$ 179,90</span>
+              <div class="precos-linha">
+                <div class="precos">
+                  <del class="preco-antigo">R$ 269,90</del>
+                  <span class="preco-novo">R$ 179,90</span>
+                </div>
               </div>
             </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20comprar%20o%20T%C3%AAnis%20Casual%20Urbano%20por%20R$%20179,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Reservar no WhatsApp
+            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20reservar%20o%20T%C3%AAnis%20Casual%20Urbano%20Confort%20por%20R%24%20179%2C90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full" data-pulso>
+              <span class="btn-texto">Pedir no WhatsApp</span>
             </a>
           </article>
 
-          <article class="card">
-            <div class="card-media">
+          <article class="card vidro">
+            <div class="card-media visivel">
               <span class="badge-desconto">-35% OFF</span>
-                <img src="img/vestido-midi.jpg" alt="Vestido Midi Noite de Natal">
+              <img src="img/vestido-midi.jpg" alt="Vestido Midi Noite de Natal">
             </div>
             <div class="card-conteudo">
               <h3>Vestido Midi Noite de Natal</h3>
               <p>Tecido fluido com elastano, disponível em vermelho cereja, preto e dourado.</p>
-              <span class="card-info">Tamanhos: P, M, G</span>
-              <div class="precos">
-                <del class="preco-antigo">R$ 199,90</del>
-                <span class="preco-novo">R$ 129,90</span>
+              <div class="precos-linha">
+                <div class="precos">
+                  <del class="preco-antigo">R$ 199,90</del>
+                  <span class="preco-novo">R$ 129,90</span>
+                </div>
               </div>
             </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20comprar%20o%20Vestido%20Midi%20Noite%20de%20Natal%20por%20R$%20129,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Reservar no WhatsApp
-            </a>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <span class="badge-desconto">-30% OFF</span>
-                <img src="img/calca-cargo.jpg" alt="Calça Cargo Sarja Premium">
-            </div>
-            <div class="card-conteudo">
-              <h3>Calça Cargo Sarja Premium</h3>
-              <p>Bolsos laterais utilitários e ajuste na barra. Ideal para looks de Ano-Novo.</p>
-              <span class="card-info">Tamanhos: 38 ao 46</span>
-              <div class="precos">
-                <del class="preco-antigo">R$ 189,90</del>
-                <span class="preco-novo">R$ 132,90</span>
-              </div>
-            </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20comprar%20a%20Cal%C3%A7a%20Cargo%20Sarja%20por%20R$%20132,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Reservar no WhatsApp
-            </a>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <span class="badge-desconto">-40% OFF</span>
-                <img src="img/kit-bone-meia.jpg" alt="Kit Amigo Oculto (Boné + 3 Meias)">
-            </div>
-            <div class="card-conteudo">
-              <h3>Kit Amigo Oculto (Boné + 3 Meias)</h3>
-              <p>Já vai na caixa presenteável com laço. Perfeito para amigo oculto da firma.</p>
-              <span class="card-info">Tamanho Único • Pronta-entrega</span>
-              <div class="precos">
-                <del class="preco-antigo">R$ 119,90</del>
-                <span class="preco-novo">R$ 69,90</span>
-              </div>
-            </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20o%20Kit%20Amigo%20Oculto%20por%20R$%2069,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Reservar no WhatsApp
-            </a>
-          </article>
-
-          <article class="card">
-            <div class="card-media">
-              <span class="badge-desconto">-32% OFF</span>
-                <img src="img/bolsa-transversal.jpg" alt="Bolsa Transversal Clássica com Alça Regulável">
-            </div>
-            <div class="card-conteudo">
-              <h3>Bolsa Transversal Clássica</h3>
-              <p>Alça regulável e ferragens douradas. Disponível em preto, caramelo e off-white.</p>
-              <span class="card-info">Últimas 5 unidades em estoque</span>
-              <div class="precos">
-                <del class="preco-antigo">R$ 159,90</del>
-                <span class="preco-novo">R$ 109,90</span>
-              </div>
-            </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20comprar%20a%20Bolsa%20Transversal%20Cl%C3%A1ssica%20por%20R$%20109,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Reservar no WhatsApp
+            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20reservar%20o%20Vestido%20Midi%20Noite%20de%20Natal%20por%20R%24%20129%2C90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full" data-pulso>
+              <span class="btn-texto">Pedir no WhatsApp</span>
             </a>
           </article>
         </div>
@@ -220,26 +205,31 @@
 
     <section id="vantagens" class="secao">
       <div class="container">
-        <div class="cards-flex">
-          <article class="card">
+        <div class="secao-cabecalho" style="margin-bottom: 34px;">
+          <span class="tag-secao">Trocas e Entrega</span>
+          <h2>Compre sem receio para presentear</h2>
+        </div>
+
+        <div class="vantagens-lista">
+          <article class="vantagem-item">
             <div class="card-icone" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
             </div>
             <h3>Entrega Expressa</h3>
-            <p>Pedidos confirmados até as 16h chegam no mesmo dia via motoboy ou podem ser retirados na loja.</p>
+            <p data-loja-entrega>Pedidos confirmados até as 16h chegam no mesmo dia via motoboy ou podem ser retirados na loja.</p>
           </article>
 
-          <article class="card">
+          <article class="vantagem-item">
             <div class="card-icone" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
             </div>
             <h3>Troca Fácil de Natal</h3>
-            <p>A pessoa que ganhou não acertou o tamanho? Garantimos troca facilitada até 10/01/2027.</p>
+            <p data-loja-troca>A pessoa que ganhou não acertou o tamanho? Garantimos troca facilitada até 10/01/2027.</p>
           </article>
 
-          <article class="card">
+          <article class="vantagem-item">
             <div class="card-icone" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
             </div>
             <h3>Pix ou Cartão</h3>
             <p>Parcele em até 3x sem juros no cartão ou ganhe 5% extra pagando via Pix na retirada.</p>
@@ -251,10 +241,204 @@
 
   <footer class="rodape">
     <div class="container rodape-conteudo">
-      <span>Vibe Urbana Moda — Loja Fictícia de Demonstração</span>
+      <span><strong data-loja-nome>Vibe Urbana Moda</strong> | Vitrine Editável Impulso Dev</span>
       <a href="index.html" class="btn btn-secundario">Voltar para a Impulso Dev</a>
     </div>
   </footer>
 
+  <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20ver%20os%20presentes%20de%20Natal%20da%20Vibe%20Urbana." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-fixo" data-loja-whatsapp data-whatsapp-msg="Olá! Quero ver as ofertas de Natal da loja." data-pulso>
+    <span class="btn-texto">Comprar no WhatsApp</span>
+  </a>
+
+  <div class="barra-rolagem" aria-hidden="true"></div>
+
+  <script>
+  (function () {
+    var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ponteiroFino = window.matchMedia('(pointer: fine)').matches;
+
+    /* 1. Reflexo especular dinamico no vidro (.vidro) */
+    if (ponteiroFino && !reduzMovimento) {
+      document.addEventListener('pointermove', function (e) {
+        var el = e.target.closest('.vidro');
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    }
+
+    /* 2. Pilula deslizante na barra demo com stagger de 90ms */
+    (function inicializarPilulaDemo() {
+      var container = document.getElementById('barra-demo-links');
+      if (!container) return;
+      var pilula = container.querySelector('.demo-pilula');
+      var itens = Array.prototype.slice.call(container.querySelectorAll('a'));
+      if (!pilula || !itens.length) return;
+
+      var ativo = container.querySelector('.atual') || itens[0];
+      var ultimoLeft = null;
+
+      function posicionar(alvo, imediato) {
+        if (!alvo) return;
+        var left = alvo.offsetLeft;
+        var right = container.scrollWidth - (alvo.offsetLeft + alvo.offsetWidth);
+
+        pilula.style.width = 'auto';
+        if (imediato || reduzMovimento || ultimoLeft === null) {
+          pilula.style.transition = 'none';
+          pilula.style.left = left + 'px';
+          pilula.style.right = right + 'px';
+          pilula.style.opacity = '1';
+          void pilula.offsetWidth;
+          pilula.style.transition = '';
+        } else {
+          var indoDireita = left > ultimoLeft;
+          var atraso = document.body.classList.contains('modo-adaptativo') ? '35ms' : '90ms';
+          pilula.style.transition =
+            'left 260ms cubic-bezier(0.22, 1, 0.36, 1) ' + (indoDireita ? atraso : '0ms') +
+            ', right 260ms cubic-bezier(0.22, 1, 0.36, 1) ' + (indoDireita ? '0ms' : atraso) +
+            ', opacity 180ms ease';
+          pilula.style.left = left + 'px';
+          pilula.style.right = right + 'px';
+          pilula.style.opacity = '1';
+        }
+        ultimoLeft = left;
+      }
+
+      posicionar(ativo, true);
+      itens.forEach(function (item) {
+        item.addEventListener('pointerenter', function () { posicionar(item, false); });
+        item.addEventListener('focus', function () { posicionar(item, false); });
+      });
+      container.addEventListener('pointerleave', function () { posicionar(ativo, false); });
+      window.addEventListener('resize', function () { posicionar(ativo, true); });
+    })();
+
+    /* 3. Feedback visual (pulso) e botao magnetico */
+    document.querySelectorAll('[data-pulso]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (reduzMovimento) return;
+        btn.classList.remove('btn-pulso');
+        void btn.offsetWidth;
+        btn.classList.add('btn-pulso');
+      });
+    });
+
+    if (ponteiroFino && !reduzMovimento) {
+      document.querySelectorAll('[data-magnetico]').forEach(function (btn) {
+        var label = btn.querySelector('.btn-texto');
+        btn.addEventListener('pointermove', function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          var fator = document.body.classList.contains('modo-adaptativo') ? 0.08 : 0.16;
+          btn.style.transform = 'translate3d(' + (dx * fator).toFixed(1) + 'px, ' + (dy * fator).toFixed(1) + 'px, 0)';
+          if (label) {
+            label.style.transform = 'translate3d(' + (dx * fator * 0.65).toFixed(1) + 'px, ' + (dy * fator * 0.65).toFixed(1) + 'px, 0)';
+          }
+        });
+        btn.addEventListener('pointerleave', function () {
+          btn.style.transform = '';
+          if (label) label.style.transform = '';
+        });
+      });
+    }
+
+    /* 4. Elasticidade nos limites de rolagem */
+    var principal = document.querySelector('main');
+    var timerElastico = null;
+    if (principal && !reduzMovimento) {
+      window.addEventListener('wheel', function (e) {
+        var noTopo = window.scrollY <= 0 && e.deltaY < -18;
+        var noFim = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 2) && e.deltaY > 18;
+        if (!noTopo && !noFim) return;
+
+        principal.classList.toggle('elastico-topo', noTopo);
+        principal.classList.toggle('elastico-fim', noFim);
+        clearTimeout(timerElastico);
+        timerElastico = setTimeout(function () {
+          principal.classList.remove('elastico-topo', 'elastico-fim');
+        }, 220);
+      }, { passive: true });
+    }
+
+    /* 5. Barra de rolagem customizada + cabecalho inteligente */
+    var cabecalho = document.getElementById('cabecalho-loja');
+    var barra = document.querySelector('.barra-rolagem');
+    var ultimoY = window.scrollY;
+    var temporizador = null;
+    var arrastando = false;
+
+    function atualizarBarra() {
+      if (!barra) return;
+      var alturaPagina = document.documentElement.scrollHeight;
+      var alturaTela = window.innerHeight;
+      var maximo = alturaPagina - alturaTela;
+      if (maximo <= 0) {
+        barra.style.display = 'none';
+        return;
+      }
+      barra.style.display = 'block';
+      var alturaPolegar = Math.max(44, (alturaTela / alturaPagina) * alturaTela);
+      var topoPolegar = (window.scrollY / maximo) * (alturaTela - alturaPolegar);
+      barra.style.height = alturaPolegar + 'px';
+      barra.style.transform = 'translateY(' + topoPolegar + 'px)';
+    }
+
+    function mostrarBarra() {
+      if (!barra) return;
+      barra.classList.add('visivel');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () {
+        if (!arrastando) barra.classList.remove('visivel');
+      }, 900);
+    }
+
+    function moverPara(yMouse) {
+      var alturaTela = window.innerHeight;
+      var alturaPolegar = barra.offsetHeight;
+      var proporcao = (yMouse - alturaPolegar / 2) / (alturaTela - alturaPolegar);
+      proporcao = Math.max(0, Math.min(1, proporcao));
+      var maximo = document.documentElement.scrollHeight - alturaTela;
+      window.scrollTo(0, proporcao * maximo);
+    }
+
+    if (barra) {
+      barra.addEventListener('pointerdown', function (e) {
+        arrastando = true;
+        barra.classList.add('arrastando');
+        barra.setPointerCapture(e.pointerId);
+        moverPara(e.clientY);
+      });
+      barra.addEventListener('pointermove', function (e) {
+        if (arrastando) moverPara(e.clientY);
+      });
+      barra.addEventListener('pointerup', function () {
+        arrastando = false;
+        barra.classList.remove('arrastando');
+        mostrarBarra();
+      });
+    }
+
+    atualizarBarra();
+    window.addEventListener('resize', atualizarBarra);
+
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      atualizarBarra();
+      mostrarBarra();
+
+      if (cabecalho) {
+        if (y < 100 || y < ultimoY - 4) {
+          cabecalho.classList.remove('oculto');
+        } else if (y > ultimoY + 4) {
+          cabecalho.classList.add('oculto');
+        }
+      }
+      ultimoY = y;
+    }, { passive: true });
+  })();
+  </script>
 </body>
 </html>

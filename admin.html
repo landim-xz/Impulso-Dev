@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel da Loja | Impulso Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <section class="tela-login" id="tela-login">
+    <div class="card-login vidro">
+      <div class="login-cabecalho">
+        <span class="marca-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Impulso Dev Admin
+        </span>
+        <h1>Entrar no painel</h1>
+        <p>Acesse com o e-mail e senha da sua loja para atualizar produtos, fotos e preços.</p>
+      </div>
+
+      <form id="form-login" class="form-grid" novalidate>
+        <div class="campo-grupo col-2">
+          <label for="login-email">E-mail</label>
+          <input class="campo" id="login-email" type="email" required autocomplete="email" placeholder="loja@exemplo.com">
+        </div>
+
+        <div class="campo-grupo col-2">
+          <label for="login-senha">Senha</label>
+          <input class="campo" id="login-senha" type="password" required autocomplete="current-password" placeholder="Sua senha">
+        </div>
+
+        <div class="campo-grupo col-2">
+          <button type="submit" class="btn btn-primario btn-full" id="btn-entrar">
+            Entrar no painel
+          </button>
+        </div>
+      </form>
+
+      <a href="index.html" class="btn btn-secundario btn-full">Voltar para a Impulso Dev</a>
+    </div>
+  </section>
+
+  <!-- PAINEL LOGADO -->
+  <div id="painel-app" class="oculto">
+    <header class="admin-topo">
+      <div class="admin-topo-interno">
+        <div class="admin-identidade">
+          <span class="admin-logo-icone" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </span>
+          <div>
+            <strong id="admin-nome-loja">Carregando loja...</strong>
+            <small id="admin-usuario-email"></small>
+          </div>
+        </div>
+
+        <div class="admin-topo-acoes">
+          <select class="campo oculto" id="seletor-loja" aria-label="Selecionar loja vinculada" style="min-height: 38px; padding: 6px 12px; width: auto;"></select>
+
+          <a href="moda.html" target="_blank" rel="noopener noreferrer" class="btn btn-secundario btn-icone" id="link-ver-vitrine">
+            Ver vitrine
+          </a>
+
+          <button type="button" class="btn btn-perigo btn-icone" id="btn-sair">
+            Sair
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-conteudo">
+      <div class="abas" role="tablist" aria-label="Seções do painel">
+        <button type="button" class="aba-btn ativo" data-aba="produtos" role="tab" aria-selected="true">Produtos / Serviços</button>
+        <button type="button" class="aba-btn" data-aba="loja" role="tab" aria-selected="false">Dados da Loja</button>
+      </div>
+
+      <!-- ABA 1: PRODUTOS -->
+      <section id="aba-produtos" class="painel-card vidro">
+        <div class="painel-cabecalho">
+          <div>
+            <h2>Vitrine de itens</h2>
+            <p>Adicione ofertas, altere preços ou pause itens sem estoque sem quebrar o visual.</p>
+          </div>
+          <button type="button" class="btn btn-primario" id="btn-novo-produto">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Novo item
+          </button>
+        </div>
+
+        <div class="produtos-grid" id="lista-produtos">
+          <p class="campo-ajuda">Carregando itens...</p>
+        </div>
+      </section>
+
+      <!-- ABA 2: DADOS DA LOJA -->
+      <section id="aba-loja" class="painel-card vidro oculto">
+        <div class="painel-cabecalho">
+          <div>
+            <h2>Configurações da loja</h2>
+            <p>Esses textos alimentam o cabeçalho, o WhatsApp e os avisos principais da vitrine.</p>
+          </div>
+        </div>
+
+        <form id="form-loja" class="form-grid">
+          <div class="campo-grupo">
+            <label for="loja-nome">Nome da loja</label>
+            <input class="campo" id="loja-nome" type="text" required>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="loja-whatsapp">WhatsApp (DDI + DDD + número)</label>
+            <input class="campo" id="loja-whatsapp" type="text" required placeholder="5531999999999">
+          </div>
+
+          <div class="campo-grupo">
+            <label for="loja-selo">Selo do topo</label>
+            <input class="campo" id="loja-selo" type="text" placeholder="Ex.: Natal Premiado | Até 40% OFF">
+          </div>
+
+          <div class="campo-grupo">
+            <label for="loja-urgencia">Aviso de prazo / estoque</label>
+            <input class="campo" id="loja-urgencia" type="text" placeholder="Ex.: Válido até 24/12">
+          </div>
+
+          <div class="campo-grupo col-2">
+            <label for="loja-titulo">Título principal (Hero)</label>
+            <input class="campo" id="loja-titulo" type="text">
+          </div>
+
+          <div class="campo-grupo col-2">
+            <label for="loja-subtitulo">Subtítulo (Hero)</label>
+            <textarea class="campo" id="loja-subtitulo"></textarea>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="loja-entrega">Informação de entrega</label>
+            <input class="campo" id="loja-entrega" type="text">
+          </div>
+
+          <div class="campo-grupo">
+            <label for="loja-troca">Informação de troca / garantia</label>
+            <input class="campo" id="loja-troca" type="text">
+          </div>
+
+          <div class="campo-grupo col-2" style="align-items: flex-end;">
+            <button type="submit" class="btn btn-verde" id="btn-salvar-loja">
+              Salvar dados da loja
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: CRIAR / EDITAR PRODUTO -->
+  <div class="modal-overlay" id="modal-produto" role="dialog" aria-modal="true" aria-labelledby="modal-produto-titulo" aria-hidden="true">
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <h3 id="modal-produto-titulo">Novo item</h3>
+        <button type="button" class="modal-fechar" id="fechar-modal-produto" aria-label="Fechar janela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="form-produto" class="form-grid">
+        <input type="hidden" id="prod-id">
+        <input type="hidden" id="prod-imagem-url">
+
+        <div class="campo-grupo col-2">
+          <label for="prod-nome">Nome do produto ou serviço</label>
+          <input class="campo" id="prod-nome" type="text" required placeholder="Ex.: Camiseta Oversized">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prod-categoria">Categoria</label>
+          <input class="campo" id="prod-categoria" type="text" value="geral" placeholder="roupas, calcados, servicos...">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prod-badge">Selo / desconto</label>
+          <input class="campo" id="prod-badge" type="text" placeholder="-30% OFF ou EM 1 HORA">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prod-preco-antigo">Preço antigo (opcional)</label>
+          <input class="campo" id="prod-preco-antigo" type="number" step="0.01" min="0" placeholder="129.90">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prod-preco-atual">Preço atual</label>
+          <input class="campo" id="prod-preco-atual" type="number" step="0.01" min="0" required placeholder="79.90">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prod-opcao-rotulo">Rótulo da variação</label>
+          <input class="campo" id="prod-opcao-rotulo" type="text" value="Tamanho" placeholder="Tamanho, Numeração, Cor...">
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prod-opcoes">Opções (separadas por vírgula)</label>
+          <input class="campo" id="prod-opcoes" type="text" placeholder="P, M, G, GG">
+        </div>
+
+        <div class="campo-grupo col-2">
+          <label for="prod-descricao">Descrição curta</label>
+          <textarea class="campo" id="prod-descricao" placeholder="Resumo que aparece no card da vitrine."></textarea>
+        </div>
+
+        <div class="campo-grupo col-2">
+          <label for="prod-detalhes">Detalhes extras (expansível)</label>
+          <input class="campo" id="prod-detalhes" type="text" placeholder="Material, garantia, observações...">
+        </div>
+
+        <div class="campo-grupo col-2">
+          <label>Foto do item (JPG, PNG ou WEBP até 5 MB)</label>
+          <div class="upload-box">
+            <div class="upload-preview" id="upload-preview">Sem foto</div>
+            <div class="upload-controles">
+              <input type="file" id="prod-arquivo" accept="image/jpeg,image/png,image/webp">
+              <span class="campo-ajuda">A foto é enviada para a pasta da sua loja no Storage. Se deixar vazio, mantém a foto atual.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="campo-grupo">
+          <label class="check-linha">
+            <input type="checkbox" id="prod-destaque">
+            Marcar como destaque
+          </label>
+        </div>
+
+        <div class="campo-grupo">
+          <label class="check-linha">
+            <input type="checkbox" id="prod-ativo" checked>
+            Visível na vitrine (ativo)
+          </label>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="prod-ordem">Ordem de exibição</label>
+          <input class="campo" id="prod-ordem" type="number" value="0" min="0">
+        </div>
+
+        <div class="campo-grupo col-2 modal-acoes">
+          <button type="button" class="btn btn-secundario" id="cancelar-modal-produto">Cancelar</button>
+          <button type="submit" class="btn btn-primario" id="btn-salvar-produto">Salvar item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    var cfg = window.IMPULSO_SUPABASE;
+    var supabase = null;
+
+    var telaLogin = document.getElementById('tela-login');
+    var painelApp = document.getElementById('painel-app');
+    var formLogin = document.getElementById('form-login');
+    var btnEntrar = document.getElementById('btn-entrar');
+    var btnSair = document.getElementById('btn-sair');
+
+    var seletorLoja = document.getElementById('seletor-loja');
+    var adminNomeLoja = document.getElementById('admin-nome-loja');
+    var adminUsuarioEmail = document.getElementById('admin-usuario-email');
+    var linkVerVitrine = document.getElementById('link-ver-vitrine');
+
+    var listaProdutos = document.getElementById('lista-produtos');
+    var formLoja = document.getElementById('form-loja');
+    var btnSalvarLoja = document.getElementById('btn-salvar-loja');
+
+    var modalProduto = document.getElementById('modal-produto');
+    var modalProdutoTitulo = document.getElementById('modal-produto-titulo');
+    var formProduto = document.getElementById('form-produto');
+    var btnSalvarProduto = document.getElementById('btn-salvar-produto');
+    var prodArquivo = document.getElementById('prod-arquivo');
+    var uploadPreview = document.getElementById('upload-preview');
+
+    var toastEl = document.getElementById('toast');
+    var timerToast = null;
+
+    var usuarioAtual = null;
+    var lojasVinculadas = [];
+    var lojaAtiva = null;
+    var produtosCache = [];
+
+    function mostrarToast(msg, tipo) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.className = 'toast visivel ' + (tipo || '');
+      clearTimeout(timerToast);
+      timerToast = setTimeout(function () {
+        toastEl.classList.remove('visivel');
+      }, 3600);
+    }
+
+    function formatarMoeda(valor) {
+      var num = Number(valor || 0);
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escaparTexto(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setTelaLogada(logado) {
+      telaLogin.classList.toggle('oculto', logado);
+      painelApp.classList.toggle('oculto', !logado);
+    }
+
+    /* Abas */
+    document.querySelectorAll('.aba-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var aba = btn.getAttribute('data-aba');
+        document.querySelectorAll('.aba-btn').forEach(function (b) {
+          var ativa = b === btn;
+          b.classList.toggle('ativo', ativa);
+          b.setAttribute('aria-selected', ativa ? 'true' : 'false');
+        });
+        document.getElementById('aba-produtos').classList.toggle('oculto', aba !== 'produtos');
+        document.getElementById('aba-loja').classList.toggle('oculto', aba !== 'loja');
+      });
+    });
+
+    /* Carregar lojas vinculadas ao usuario */
+    async function carregarLojasDoUsuario() {
+      var resp = await supabase
+        .from('usuarios_lojas')
+        .select('loja_id, lojas (id, slug, nome_loja, whatsapp, selo_topo, titulo_hero, subtitulo_hero, aviso_urgencia, info_entrega, info_troca)')
+        .eq('user_id', usuarioAtual.id);
+
+      if (resp.error) {
+        mostrarToast('Erro ao buscar lojas: ' + resp.error.message, 'erro');
+        return;
+      }
+
+      lojasVinculadas = (resp.data || [])
+        .map(function (r) { return r.lojas; })
+        .filter(Boolean);
+
+      if (!lojasVinculadas.length) {
+        adminNomeLoja.textContent = 'Sem loja vinculada';
+        listaProdutos.innerHTML = '<p class="campo-ajuda">Este usuário ainda não está vinculado a nenhuma loja em usuarios_lojas.</p>';
+        return;
+      }
+
+      var slugDesejado = cfg.obterSlugDaPagina();
+      lojaAtiva = lojasVinculadas.find(function (l) { return l.slug === slugDesejado; }) || lojasVinculadas[0];
+
+      if (lojasVinculadas.length > 1) {
+        seletorLoja.innerHTML = lojasVinculadas.map(function (l) {
+          return '<option value="' + escaparTexto(l.id) + '"' + (l.id === lojaAtiva.id ? ' selected' : '') + '>' + escaparTexto(l.nome_loja) + '</option>';
+        }).join('');
+        seletorLoja.classList.remove('oculto');
+      } else {
+        seletorLoja.classList.add('oculto');
+      }
+
+      await aplicarLojaAtiva();
+    }
+
+    async function aplicarLojaAtiva() {
+      if (!lojaAtiva) return;
+      adminNomeLoja.textContent = lojaAtiva.nome_loja;
+      adminUsuarioEmail.textContent = usuarioAtual.email + ' | slug: ' + lojaAtiva.slug;
+      linkVerVitrine.href = 'moda.html?loja=' + encodeURIComponent(lojaAtiva.slug);
+
+      preencherFormLoja(lojaAtiva);
+      await carregarProdutos();
+    }
+
+    seletorLoja.addEventListener('change', async function () {
+      var escolhida = lojasVinculadas.find(function (l) { return l.id === seletorLoja.value; });
+      if (escolhida) {
+        lojaAtiva = escolhida;
+        await aplicarLojaAtiva();
+      }
+    });
+
+    function preencherFormLoja(loja) {
+      document.getElementById('loja-nome').value = loja.nome_loja || '';
+      document.getElementById('loja-whatsapp').value = loja.whatsapp || '';
+      document.getElementById('loja-selo').value = loja.selo_topo || '';
+      document.getElementById('loja-urgencia').value = loja.aviso_urgencia || '';
+      document.getElementById('loja-titulo').value = loja.titulo_hero || '';
+      document.getElementById('loja-subtitulo').value = loja.subtitulo_hero || '';
+      document.getElementById('loja-entrega').value = loja.info_entrega || '';
+      document.getElementById('loja-troca').value = loja.info_troca || '';
+    }
+
+    formLoja.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!lojaAtiva) return;
+      btnSalvarLoja.disabled = true;
+
+      var payload = {
+        nome_loja: document.getElementById('loja-nome').value.trim(),
+        whatsapp: document.getElementById('loja-whatsapp').value.replace(/\D/g, ''),
+        selo_topo: document.getElementById('loja-selo').value.trim(),
+        aviso_urgencia: document.getElementById('loja-urgencia').value.trim(),
+        titulo_hero: document.getElementById('loja-titulo').value.trim(),
+        subtitulo_hero: document.getElementById('loja-subtitulo').value.trim(),
+        info_entrega: document.getElementById('loja-entrega').value.trim(),
+        info_troca: document.getElementById('loja-troca').value.trim()
+      };
+
+      var resp = await supabase
+        .from('lojas')
+        .update(payload)
+        .eq('id', lojaAtiva.id)
+        .select()
+        .single();
+
+      btnSalvarLoja.disabled = false;
+
+      if (resp.error) {
+        mostrarToast('Erro ao salvar loja: ' + resp.error.message, 'erro');
+        return;
+      }
+
+      lojaAtiva = resp.data;
+      adminNomeLoja.textContent = lojaAtiva.nome_loja;
+      mostrarToast('Dados da loja salvos.', 'sucesso');
+    });
+
+    /* Produtos */
+    async function carregarProdutos() {
+      if (!lojaAtiva) return;
+      listaProdutos.innerHTML = '<p class="campo-ajuda">Carregando itens...</p>';
+
+      var resp = await supabase
+        .from('produtos')
+        .select('*')
+        .eq('loja_id', lojaAtiva.id)
+        .order('destaque', { ascending: false })
+        .order('ordem', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (resp.error) {
+        mostrarToast('Erro ao carregar produtos: ' + resp.error.message, 'erro');
+        return;
+      }
+
+      produtosCache = resp.data || [];
+      renderizarProdutos();
+    }
+
+    function renderizarProdutos() {
+      if (!produtosCache.length) {
+        listaProdutos.innerHTML = '<p class="campo-ajuda">Nenhum item cadastrado ainda. Clique em "Novo item" para começar.</p>';
+        return;
+      }
+
+      listaProdutos.innerHTML = produtosCache.map(function (p) {
+        var imgSrc = p.imagem_url || 'img/camisa-oversized.jpg';
+        return (
+          '<article class="produto-item' + (p.ativo ? '' : ' pausado') + '" data-id="' + p.id + '">' +
+            '<div class="produto-foto">' +
+              '<span class="status-pill ' + (p.ativo ? 'ativo' : 'pausado') + '">' + (p.ativo ? 'Ativo' : 'Pausado') + '</span>' +
+              '<img src="' + escaparTexto(imgSrc) + '" alt="' + escaparTexto(p.nome) + '" loading="lazy">' +
+            '</div>' +
+            '<div class="produto-info">' +
+              '<h3>' + escaparTexto(p.nome) + '</h3>' +
+              '<div class="produto-meta">' +
+                '<span>' + escaparTexto(p.categoria || 'geral') + (p.destaque ? ' | Destaque' : '') + '</span>' +
+                '<span class="produto-preco">' + formatarMoeda(p.preco_atual) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="produto-acoes">' +
+              '<button type="button" class="btn btn-secundario btn-icone" data-acao="editar" data-id="' + p.id + '">Editar</button>' +
+              '<button type="button" class="btn btn-verde btn-icone" data-acao="toggle" data-id="' + p.id + '">' + (p.ativo ? 'Pausar' : 'Ativar') + '</button>' +
+              '<button type="button" class="btn btn-perigo btn-icone" data-acao="excluir" data-id="' + p.id + '">Excluir</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function atualizarPreviewUpload(url) {
+      if (url) {
+        uploadPreview.innerHTML = '<img src="' + escaparTexto(url) + '" alt="Prévia da foto">';
+      } else {
+        uploadPreview.textContent = 'Sem foto';
+      }
+    }
+
+    function abrirModalProduto(produto) {
+      formProduto.reset();
+      prodArquivo.value = '';
+
+      if (produto) {
+        modalProdutoTitulo.textContent = 'Editar item';
+        document.getElementById('prod-id').value = produto.id;
+        document.getElementById('prod-imagem-url').value = produto.imagem_url || '';
+        document.getElementById('prod-nome').value = produto.nome || '';
+        document.getElementById('prod-categoria').value = produto.categoria || 'geral';
+        document.getElementById('prod-badge').value = produto.badge || '';
+        document.getElementById('prod-preco-antigo').value = produto.preco_antigo != null ? produto.preco_antigo : '';
+        document.getElementById('prod-preco-atual').value = produto.preco_atual != null ? produto.preco_atual : '';
+        document.getElementById('prod-opcao-rotulo').value = produto.opcao_rotulo || 'Tamanho';
+        document.getElementById('prod-opcoes').value = Array.isArray(produto.opcoes) ? produto.opcoes.join(', ') : '';
+        document.getElementById('prod-descricao').value = produto.descricao || '';
+        document.getElementById('prod-detalhes').value = produto.detalhes || '';
+        document.getElementById('prod-destaque').checked = Boolean(produto.destaque);
+        document.getElementById('prod-ativo').checked = Boolean(produto.ativo);
+        document.getElementById('prod-ordem').value = produto.ordem || 0;
+        atualizarPreviewUpload(produto.imagem_url || '');
+      } else {
+        modalProdutoTitulo.textContent = 'Novo item';
+        document.getElementById('prod-id').value = '';
+        document.getElementById('prod-imagem-url').value = '';
+        document.getElementById('prod-opcao-rotulo').value = 'Tamanho';
+        document.getElementById('prod-ativo').checked = true;
+        document.getElementById('prod-ordem').value = 0;
+        atualizarPreviewUpload('');
+      }
+
+      modalProduto.classList.add('ativo');
+      modalProduto.setAttribute('aria-hidden', 'false');
+      document.getElementById('prod-nome').focus();
+    }
+
+    function fecharModalProduto() {
+      modalProduto.classList.remove('ativo');
+      modalProduto.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('btn-novo-produto').addEventListener('click', function () {
+      abrirModalProduto(null);
+    });
+    document.getElementById('fechar-modal-produto').addEventListener('click', fecharModalProduto);
+    document.getElementById('cancelar-modal-produto').addEventListener('click', fecharModalProduto);
+    modalProduto.addEventListener('click', function (e) {
+      if (e.target === modalProduto) fecharModalProduto();
+    });
+
+    prodArquivo.addEventListener('change', function () {
+      var arq = prodArquivo.files && prodArquivo.files[0];
+      if (!arq) return;
+      var leitor = new FileReader();
+      leitor.onload = function (ev) {
+        atualizarPreviewUpload(ev.target.result);
+      };
+      leitor.readAsDataURL(arq);
+    });
+
+    async function enviarImagemStorage(arquivo) {
+      var ext = (arquivo.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+      var caminho = lojaAtiva.id + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+
+      var up = await supabase.storage
+        .from(cfg.BUCKET_PRODUTOS || 'produtos')
+        .upload(caminho, arquivo, { cacheControl: '3600', upsert: false });
+
+      if (up.error) {
+        throw new Error('Falha no upload da foto: ' + up.error.message);
+      }
+
+      var pub = supabase.storage
+        .from(cfg.BUCKET_PRODUTOS || 'produtos')
+        .getPublicUrl(caminho);
+
+      return pub.data.publicUrl;
+    }
+
+    formProduto.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!lojaAtiva) return;
+
+      btnSalvarProduto.disabled = true;
+
+      try {
+        var imagemUrl = document.getElementById('prod-imagem-url').value.trim();
+        var arquivo = prodArquivo.files && prodArquivo.files[0];
+
+        if (arquivo) {
+          if (arquivo.size > 5 * 1024 * 1024) {
+            throw new Error('A foto deve ter no máximo 5 MB.');
+          }
+          imagemUrl = await enviarImagemStorage(arquivo);
+        }
+
+        var precoAntigoRaw = document.getElementById('prod-preco-antigo').value;
+        var opcoesRaw = document.getElementById('prod-opcoes').value;
+        var opcoesArr = opcoesRaw
+          ? opcoesRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+          : [];
+
+        var payload = {
+          loja_id: lojaAtiva.id,
+          nome: document.getElementById('prod-nome').value.trim(),
+          categoria: (document.getElementById('prod-categoria').value.trim() || 'geral').toLowerCase(),
+          badge: document.getElementById('prod-badge').value.trim(),
+          preco_antigo: precoAntigoRaw !== '' ? Number(precoAntigoRaw) : null,
+          preco_atual: Number(document.getElementById('prod-preco-atual').value || 0),
+          opcao_rotulo: document.getElementById('prod-opcao-rotulo').value.trim() || 'Tamanho',
+          opcoes: opcoesArr,
+          descricao: document.getElementById('prod-descricao').value.trim(),
+          detalhes: document.getElementById('prod-detalhes').value.trim(),
+          imagem_url: imagemUrl,
+          destaque: document.getElementById('prod-destaque').checked,
+          ativo: document.getElementById('prod-ativo').checked,
+          ordem: parseInt(document.getElementById('prod-ordem').value, 10) || 0
+        };
+
+        var idExistente = document.getElementById('prod-id').value;
+        var resp = idExistente
+          ? await supabase.from('produtos').update(payload).eq('id', idExistente).eq('loja_id', lojaAtiva.id)
+          : await supabase.from('produtos').insert(payload);
+
+        if (resp.error) {
+          throw new Error(resp.error.message);
+        }
+
+        fecharModalProduto();
+        mostrarToast(idExistente ? 'Item atualizado.' : 'Item cadastrado.', 'sucesso');
+        await carregarProdutos();
+      } catch (err) {
+        mostrarToast(err.message || 'Erro ao salvar item.', 'erro');
+      } finally {
+        btnSalvarProduto.disabled = false;
+      }
+    });
+
+    listaProdutos.addEventListener('click', async function (e) {
+      var btn = e.target.closest('button[data-acao]');
+      if (!btn) return;
+
+      var acao = btn.getAttribute('data-acao');
+      var id = btn.getAttribute('data-id');
+      var item = produtosCache.find(function (p) { return p.id === id; });
+      if (!item) return;
+
+      if (acao === 'editar') {
+        abrirModalProduto(item);
+        return;
+      }
+
+      if (acao === 'toggle') {
+        var resp = await supabase
+          .from('produtos')
+          .update({ ativo: !item.ativo })
+          .eq('id', id)
+          .eq('loja_id', lojaAtiva.id);
+
+        if (resp.error) {
+          mostrarToast('Erro ao alterar status: ' + resp.error.message, 'erro');
+          return;
+        }
+        mostrarToast(!item.ativo ? 'Item ativado na vitrine.' : 'Item pausado.', 'sucesso');
+        await carregarProdutos();
+        return;
+      }
+
+      if (acao === 'excluir') {
+        if (!window.confirm('Excluir "' + item.nome + '" permanentemente?')) return;
+        var del = await supabase
+          .from('produtos')
+          .delete()
+          .eq('id', id)
+          .eq('loja_id', lojaAtiva.id);
+
+        if (del.error) {
+          mostrarToast('Erro ao excluir: ' + del.error.message, 'erro');
+          return;
+        }
+        mostrarToast('Item excluído.', 'sucesso');
+        await carregarProdutos();
+      }
+    });
+
+    /* Auth */
+    formLogin.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      btnEntrar.disabled = true;
+
+      var email = document.getElementById('login-email').value.trim();
+      var password = document.getElementById('login-senha').value;
+
+      var resp = await supabase.auth.signInWithPassword({ email: email, password: password });
+      btnEntrar.disabled = false;
+
+      if (resp.error) {
+        mostrarToast('E-mail ou senha inválidos.', 'erro');
+        return;
+      }
+
+      usuarioAtual = resp.data.user;
+      setTelaLogada(true);
+      await carregarLojasDoUsuario();
+    });
+
+    btnSair.addEventListener('click', async function () {
+      await supabase.auth.signOut();
+      usuarioAtual = null;
+      lojaAtiva = null;
+      setTelaLogada(false);
+    });
+
+    /* Inicializacao */
+    try {
+      supabase = cfg.criarCliente();
+      supabase.auth.getSession().then(async function (res) {
+        var sessao = res.data && res.data.session;
+        if (sessao && sessao.user) {
+          usuarioAtual = sessao.user;
+          setTelaLogada(true);
+          await carregarLojasDoUsuario();
+        } else {
+          setTelaLogada(false);
+        }
+      });
+    } catch (err) {
+      setTelaLogada(false);
+      mostrarToast(err.message, 'erro');
+    }
+  })();
+  </script>
+</body>
+</html>

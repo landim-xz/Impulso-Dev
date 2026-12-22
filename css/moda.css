@@ -1,0 +1,1471 @@
+/* ==========================================================================
+   VIBE URBANA MODA | VITRINE DE NATAL (MODELO IMPULSO DEV)
+   Paleta: Obsidian Profundo + Vinho Natalino + Champanhe Dourado + Glass Optico
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Integracao com a barra-demo.css */
+  --demo-bg: rgba(11, 5, 10, 0.88);
+  --demo-borda: rgba(244, 196, 118, 0.16);
+  --demo-acento: #be123c;
+  --demo-acento-suave: linear-gradient(135deg, rgba(190, 18, 60, 0.44), rgba(159, 18, 57, 0.28));
+  --demo-acento-borda: rgba(253, 164, 175, 0.46);
+
+  /* Base escura quente */
+  --bg: #080408;
+  --bg-elevado: #130810;
+  --bg-profundo: #040205;
+
+  /* Paleta da marca: vinho, rubi e champanhe dourado */
+  --vinho-escuro: #6b0f2a;
+  --vinho: #9f1239;
+  --rubi: #e11d48;
+  --rose: #fda4af;
+  --rose-claro: #ffe4e6;
+  --ouro: #d4af37;
+  --ouro-claro: #f5d598;
+  --ouro-suave: rgba(245, 213, 152, 0.18);
+
+  /* CTA WhatsApp (Efeito Von Restorff) */
+  --zap: #16a34a;
+  --zap-hover: #15803d;
+  --zap-brilho: #22c55e;
+  --zap-glow: rgba(34, 197, 94, 0.36);
+
+  /* Tipografia com alto contraste */
+  --texto: #faf5f7;
+  --texto-sec: #c9bac2;
+  --texto-fraco: #93818b;
+
+  /* Glassmorphism optico */
+  --vidro-bg: linear-gradient(
+    152deg,
+    rgba(255, 241, 242, 0.085) 0%,
+    rgba(190, 18, 60, 0.065) 42%,
+    rgba(16, 7, 13, 0.78) 100%
+  );
+  --vidro-bg-hover: linear-gradient(
+    152deg,
+    rgba(255, 241, 242, 0.125) 0%,
+    rgba(212, 175, 55, 0.085) 42%,
+    rgba(22, 9, 17, 0.84) 100%
+  );
+  --vidro-bg-forte: linear-gradient(
+    160deg,
+    rgba(28, 12, 22, 0.88) 0%,
+    rgba(11, 5, 10, 0.92) 100%
+  );
+  --vidro-borda: rgba(253, 164, 175, 0.16);
+  --vidro-borda-hover: rgba(245, 213, 152, 0.42);
+  --vidro-borda-destaque: rgba(245, 213, 152, 0.52);
+  --vidro-specular: inset 0 1px 0 rgba(255, 248, 240, 0.22),
+    inset 1px 0 0 rgba(255, 241, 242, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --vidro-sombra: 0 22px 50px -14px rgba(0, 0, 0, 0.84),
+    0 2px 12px rgba(0, 0, 0, 0.46);
+  --vidro-sombra-hover: 0 28px 60px -12px rgba(0, 0, 0, 0.9),
+    0 0 38px -8px rgba(190, 18, 60, 0.36);
+  --blur-vidro: blur(22px) saturate(165%);
+  --blur-vidro-forte: blur(28px) saturate(180%);
+
+  /* Tipografia, raios e escala */
+  --fonte-corpo: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fonte-titulo: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --raio-sm: 12px;
+  --raio-md: 18px;
+  --raio-lg: 26px;
+  --raio-pilula: 999px;
+  --largura-max: 1140px;
+
+  /* Limiar de Doherty (< 400ms) */
+  --t-rapido: 180ms;
+  --t-base: 280ms;
+  --t-suave: 380ms;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-elastica: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animacoes adaptativas em uso repetido */
+body.modo-adaptativo {
+  --t-rapido: 90ms;
+  --t-base: 140ms;
+  --t-suave: 180ms;
+}
+
+/* ==========================================================================
+   RESET E BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  background-color: var(--bg);
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fonte-corpo);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: var(--texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ouro-claro);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.container {
+  width: min(100% - 32px, var(--largura-max));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   CENARIO AMBIENTE (ALIMENTA A REFRACAO DO VIDRO)
+   ========================================================================== */
+
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 56% at 14% 8%, rgba(159, 18, 57, 0.36) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 52% at 86% 20%, rgba(212, 175, 55, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 68% 54% at 48% 92%, rgba(107, 15, 42, 0.34) 0%, transparent 64%),
+    linear-gradient(155deg, #070307 0%, #11060e 42%, #0c050a 76%, #050205 100%);
+}
+
+.brilho {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(115px);
+  opacity: 0.68;
+  will-change: transform;
+  animation: flutuarOrbe 19s ease-in-out infinite alternate;
+}
+
+.brilho-1 {
+  width: 520px;
+  height: 520px;
+  top: -150px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(190, 18, 60, 0.58), rgba(107, 15, 42, 0.2) 60%, transparent 76%);
+}
+
+.brilho-2 {
+  width: 460px;
+  height: 460px;
+  top: 26%;
+  right: -140px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28), rgba(159, 18, 57, 0.16) 58%, transparent 76%);
+  animation-delay: -6s;
+}
+
+.brilho-3 {
+  width: 440px;
+  height: 440px;
+  bottom: -150px;
+  left: 32%;
+  background: radial-gradient(circle, rgba(159, 18, 57, 0.4), transparent 74%);
+  animation-delay: -11s;
+}
+
+.grade {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(245, 213, 152, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 213, 152, 0.038) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 82% 64% at 50% 24%, #000 28%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 64% at 50% 24%, #000 28%, transparent 88%);
+}
+
+@keyframes flutuarOrbe {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(30px, 36px, 0) scale(1.08);
+  }
+}
+
+/* ==========================================================================
+   SISTEMA GLASSMORPHISM (.vidro)
+   ========================================================================== */
+
+.vidro {
+  position: relative;
+  background: var(--vidro-bg);
+  backdrop-filter: var(--blur-vidro);
+  -webkit-backdrop-filter: var(--blur-vidro);
+  border: 1px solid var(--vidro-borda);
+  box-shadow: var(--vidro-specular), var(--vidro-sombra);
+  transition: border-color var(--t-base) var(--curva),
+    box-shadow var(--t-base) var(--curva),
+    background var(--t-base) var(--curva),
+    transform var(--t-base) var(--curva);
+}
+
+.vidro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(245, 213, 152, 0.14),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity var(--t-base) var(--curva);
+}
+
+.vidro:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   BOTOES E FEEDBACK VISUAL
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: var(--raio-pilula);
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  overflow: hidden;
+  transition: transform var(--t-rapido) var(--curva),
+    box-shadow var(--t-base) var(--curva),
+    background var(--t-base) var(--curva),
+    border-color var(--t-base) var(--curva);
+}
+
+.btn .btn-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--t-rapido) var(--curva);
+  will-change: transform;
+}
+
+.btn-grande {
+  min-height: 54px;
+  padding: 15px 28px;
+  font-size: 1rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Botao primario editorial da marca (vinho rubi) */
+.btn-primario {
+  color: #ffffff;
+  background: linear-gradient(135deg, #e11d48 0%, #9f1239 58%, #6b0f2a 100%);
+  border: 1px solid rgba(255, 228, 230, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 12px 30px -6px rgba(225, 29, 72, 0.48),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primario::after,
+.btn-whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms var(--curva);
+  pointer-events: none;
+}
+
+.btn-primario:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 228, 230, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 16px 36px -6px rgba(225, 29, 72, 0.6),
+    0 6px 16px rgba(0, 0, 0, 0.58);
+}
+
+.btn-primario:hover::after,
+.btn-whatsapp:hover::after {
+  transform: translateX(125%);
+}
+
+/* CTA WhatsApp (verde esmeralda com contraste alto) */
+.btn-whatsapp {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--zap-brilho) 0%, var(--zap) 52%, var(--zap-hover) 100%);
+  border: 1px solid rgba(134, 239, 172, 0.44);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 26px -6px var(--zap-glow),
+    0 4px 12px rgba(0, 0, 0, 0.46);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  border-color: rgba(187, 247, 208, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 16px 34px -6px rgba(34, 197, 94, 0.52),
+    0 6px 16px rgba(0, 0, 0, 0.56);
+}
+
+.btn-primario:active,
+.btn-whatsapp:active,
+.btn-secundario:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Botao secundario de vidro nitido */
+.btn-secundario {
+  color: var(--texto);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 241, 242, 0.14) 0%,
+    rgba(212, 175, 55, 0.1) 50%,
+    rgba(19, 8, 16, 0.78) 100%
+  );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(245, 213, 152, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 20px -8px rgba(0, 0, 0, 0.64);
+}
+
+.btn-secundario:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 213, 152, 0.62);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 241, 242, 0.2) 0%,
+    rgba(212, 175, 55, 0.18) 50%,
+    rgba(26, 11, 21, 0.84) 100%
+  );
+}
+
+.btn-pulso {
+  animation: pulsarAcao 360ms var(--curva-elastica);
+}
+
+@keyframes pulsarAcao {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.52);
+  }
+  45% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* ==========================================================================
+   CABECALHO DA LOJA (ENCAIXADO ABAIXO DA BARRA DEMO)
+   ========================================================================== */
+
+.cabecalho {
+  position: sticky;
+  top: calc(var(--altura-barra-demo, 58px) + 12px);
+  z-index: 60;
+  padding: 12px 0 0;
+  transition: transform var(--t-suave) var(--curva), opacity var(--t-base) var(--curva);
+}
+
+.cabecalho.oculto {
+  transform: translateY(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px 10px 18px;
+  border-radius: var(--raio-pilula);
+  background: var(--vidro-bg-forte);
+  backdrop-filter: var(--blur-vidro-forte);
+  -webkit-backdrop-filter: var(--blur-vidro-forte);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.04rem;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+}
+
+.logo-icone {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e11d48 0%, #881337 100%);
+  border: 1px solid rgba(255, 228, 230, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 18px -4px rgba(225, 29, 72, 0.55);
+}
+
+.nav-lista {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-lista a {
+  padding: 8px 14px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texto-sec);
+  transition: color var(--t-rapido) ease, background var(--t-rapido) ease;
+}
+
+.nav-lista a:hover {
+  color: #ffffff;
+  background: rgba(255, 241, 242, 0.07);
+}
+
+.cabecalho-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botao da sacola de favoritos no cabecalho */
+.btn-salvos {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--rose-claro);
+  background: rgba(225, 29, 72, 0.14);
+  border: 1px solid rgba(253, 164, 175, 0.32);
+  transition: background var(--t-rapido) ease, border-color var(--t-rapido) ease, transform var(--t-rapido) var(--curva);
+}
+
+.btn-salvos:hover {
+  background: rgba(225, 29, 72, 0.24);
+  border-color: rgba(253, 164, 175, 0.58);
+  transform: translateY(-1px);
+}
+
+.salvos-contador {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--raio-pilula);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #14050a;
+  background: linear-gradient(135deg, #f5d598, #d4af37);
+}
+
+.btn-topo {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   HERO DA VITRINE
+   ========================================================================== */
+
+.hero {
+  padding: 58px 0 64px;
+}
+
+.hero-flex {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.badge-natal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ouro-claro);
+  margin-bottom: 20px;
+}
+
+.badge-div {
+  width: 1px;
+  height: 12px;
+  background: rgba(245, 213, 152, 0.38);
+}
+
+.hero-texto h1 {
+  font-size: clamp(2.05rem, 4vw, 3.25rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.hero-texto h1 span {
+  background: linear-gradient(115deg, #ffe4e6 0%, #fb7185 38%, #f5d598 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 20px rgba(225, 29, 72, 0.35));
+}
+
+.hero-texto p {
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  color: var(--texto-sec);
+  max-width: 54ch;
+  margin-bottom: 22px;
+}
+
+.urgencia-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--raio-md);
+  margin-bottom: 26px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ouro-claro);
+  background: rgba(212, 175, 55, 0.11);
+  border: 1px solid rgba(245, 213, 152, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.urgencia-box svg {
+  color: var(--ouro-claro);
+  flex-shrink: 0;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-card-destaque {
+  padding: 32px;
+  border-radius: var(--raio-lg);
+  border-color: var(--vidro-borda-destaque);
+  background: linear-gradient(
+    152deg,
+    rgba(255, 241, 242, 0.11) 0%,
+    rgba(190, 18, 60, 0.11) 44%,
+    rgba(15, 6, 12, 0.86) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tag-secao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ouro-claro);
+  margin-bottom: 10px;
+}
+
+.hero-card-destaque .tag-secao {
+  margin-bottom: 0;
+}
+
+.hero-card-destaque h3 {
+  font-size: 1.42rem;
+  font-weight: 700;
+}
+
+.lista-itens {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lista-itens li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.94rem;
+  color: var(--texto-sec);
+}
+
+.lista-itens .check-item {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ouro-claro);
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(245, 213, 152, 0.34);
+  flex-shrink: 0;
+}
+
+.hero-card-rodape {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(253, 164, 175, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--texto-fraco);
+}
+
+.hero-card-rodape strong {
+  color: var(--rose-claro);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   SECAO VITRINE + FILTROS COM PILULA DESLIZANTE (SLIDING TAB PILL)
+   ========================================================================== */
+
+.secao {
+  padding: 74px 0;
+}
+
+.secao-alt {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 241, 242, 0.015) 0%,
+    rgba(159, 18, 57, 0.055) 50%,
+    rgba(255, 241, 242, 0.015) 100%
+  );
+  border-top: 1px solid rgba(253, 164, 175, 0.1);
+  border-bottom: 1px solid rgba(253, 164, 175, 0.1);
+}
+
+.vitrine-topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.secao-cabecalho h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.secao-cabecalho p {
+  color: var(--texto-sec);
+  max-width: 54ch;
+}
+
+/* Barra de filtro com pilula deslizante */
+.filtro-barra {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--raio-pilula);
+  background: rgba(255, 241, 242, 0.045);
+  border: 1px solid var(--vidro-borda);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtro-barra::-webkit-scrollbar {
+  display: none;
+}
+
+.filtro-pilula {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  border-radius: var(--raio-pilula);
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.44), rgba(159, 18, 57, 0.34));
+  border: 1px solid rgba(253, 164, 175, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.filtro-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--texto-sec);
+  white-space: nowrap;
+  transition: color var(--t-rapido) ease;
+}
+
+.filtro-btn:hover,
+.filtro-btn.ativo {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   GRID DE PRODUTOS, REVELACAO DE IMAGEM E CORACAO LIQUIDO
+   ========================================================================== */
+
+.cards-flex {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.card {
+  padding: 20px;
+  border-radius: var(--raio-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--vidro-borda-hover);
+  background: var(--vidro-bg-hover);
+  box-shadow: var(--vidro-specular), var(--vidro-sombra-hover);
+}
+
+.card.oculto-filtro {
+  display: none;
+}
+
+.card-destaque {
+  border-color: var(--vidro-borda-destaque);
+  background: linear-gradient(
+    152deg,
+    rgba(245, 213, 152, 0.12) 0%,
+    rgba(190, 18, 60, 0.1) 42%,
+    rgba(16, 7, 13, 0.84) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 245, 230, 0.28),
+    0 26px 54px -14px rgba(190, 18, 60, 0.42),
+    0 4px 16px rgba(0, 0, 0, 0.56);
+}
+
+/* Revelacao de imagem: shimmer inicial + cortina lateral via clip-path */
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 241, 242, 0.05) 20%,
+    rgba(245, 213, 152, 0.12) 50%,
+    rgba(255, 241, 242, 0.05) 80%
+  );
+  background-size: 200% 100%;
+  border: 1px solid rgba(255, 241, 242, 0.09);
+  animation: shimmerFoto 1.5s linear infinite;
+}
+
+.card-media.visivel {
+  animation: none;
+  background: linear-gradient(145deg, rgba(107, 15, 42, 0.25), rgba(11, 5, 10, 0.9));
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 100% 0 0);
+  transform: scale(1.07);
+  transition: clip-path 680ms var(--curva), transform 760ms var(--curva);
+}
+
+.card-media.visivel img {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+.card:hover .card-media.visivel img {
+  transform: scale(1.05);
+}
+
+@keyframes shimmerFoto {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.badge-desconto {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 5px 11px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e11d48, #9f1239);
+  border: 1px solid rgba(255, 228, 230, 0.36);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.badge-mais-pedido {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #16070c;
+  background: linear-gradient(135deg, #f5d598, #d4af37);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Microinteracao: Coracao Liquido (Liquid Heart) */
+.btn-favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 5, 10, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 241, 242, 0.18);
+  transition: transform var(--t-rapido) var(--curva-elastica), border-color var(--t-rapido) ease;
+}
+
+.btn-favorito:hover {
+  transform: scale(1.08);
+  border-color: rgba(253, 164, 175, 0.52);
+}
+
+.btn-favorito.curtido {
+  border-color: rgba(244, 63, 94, 0.7);
+  animation: pulsarCoracao 380ms var(--curva-elastica);
+}
+
+.btn-favorito .coracao-onda {
+  transform: translateY(24px) rotate(-6deg);
+  transform-origin: center;
+  transition: transform 520ms var(--curva);
+}
+
+.btn-favorito.curtido .coracao-onda {
+  transform: translateY(0) rotate(0deg);
+}
+
+@keyframes pulsarCoracao {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.card-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-conteudo h3 {
+  font-size: 1.14rem;
+  font-weight: 700;
+}
+
+.card-conteudo p {
+  font-size: 0.91rem;
+  color: var(--texto-sec);
+  line-height: 1.52;
+}
+
+/* Seletor de tamanho inline (Lei de Tesler) */
+.tamanhos-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-info {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ouro-claro);
+}
+
+.tamanhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tamanho-btn {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texto-sec);
+  background: rgba(255, 241, 242, 0.055);
+  border: 1px solid rgba(253, 164, 175, 0.18);
+  transition: background var(--t-rapido) ease,
+    border-color var(--t-rapido) ease,
+    color var(--t-rapido) ease,
+    transform var(--t-rapido) ease;
+}
+
+.tamanho-btn:hover {
+  color: #ffffff;
+  border-color: rgba(245, 213, 152, 0.45);
+}
+
+.tamanho-btn.ativo {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.56), rgba(159, 18, 57, 0.56));
+  border-color: rgba(253, 164, 175, 0.65);
+}
+
+/* Continuidade visual: detalhes extras de tecido/troca dentro do proprio card */
+.produto-detalhe {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--t-suave) var(--curva), opacity var(--t-base) var(--curva);
+}
+
+.produto-detalhe > div {
+  overflow: hidden;
+}
+
+.card.card-expandido .produto-detalhe {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.produto-detalhe-texto {
+  padding-top: 10px;
+  border-top: 1px solid rgba(253, 164, 175, 0.14);
+  font-size: 0.84rem;
+  color: var(--texto-sec);
+  line-height: 1.5;
+}
+
+.precos-linha {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.precos {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.preco-antigo {
+  font-size: 0.88rem;
+  color: var(--texto-fraco);
+}
+
+.preco-novo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.46rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.btn-info-peca {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: var(--raio-pilula);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ouro-claro);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(245, 213, 152, 0.28);
+  transition: background var(--t-rapido) ease, border-color var(--t-rapido) ease;
+}
+
+.btn-info-peca:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: rgba(245, 213, 152, 0.54);
+}
+
+.icone-estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 170ms ease, transform 220ms var(--curva), opacity 170ms ease;
+}
+
+.icone-estado.trocando {
+  filter: blur(5px);
+  opacity: 0.45;
+  transform: scale(0.84) rotate(18deg);
+}
+
+/* ==========================================================================
+   VANTAGENS: FAIXA EDITORIAL LIMPA (SEM EXCESSO DE CARDS)
+   ========================================================================== */
+
+.vantagens-lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.vantagem-item {
+  position: relative;
+  padding-top: 24px;
+  border-top: 1px solid rgba(245, 213, 152, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vantagem-item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, #e11d48, #f5d598);
+}
+
+.card-icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ouro-claro);
+  background: linear-gradient(145deg, rgba(190, 18, 60, 0.24), rgba(212, 175, 55, 0.14));
+  border: 1px solid rgba(245, 213, 152, 0.28);
+}
+
+.vantagem-item h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.vantagem-item p {
+  font-size: 0.94rem;
+  color: var(--texto-sec);
+}
+
+/* ==========================================================================
+   MODAL DE FAVORITOS (FOCO VISUAL)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 2, 6, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-base) var(--curva), visibility var(--t-base) var(--curva);
+}
+
+.modal-overlay.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-caixa {
+  width: min(100%, 500px);
+  padding: 30px;
+  border-radius: 26px;
+  background: var(--vidro-bg-forte);
+  border: 1px solid var(--vidro-borda-destaque);
+  box-shadow: var(--vidro-specular), 0 32px 72px rgba(0, 0, 0, 0.88);
+  transform: translateY(16px) scale(0.96);
+  transition: transform var(--t-suave) var(--curva);
+}
+
+.modal-overlay.ativo .modal-caixa {
+  transform: translateY(0) scale(1);
+}
+
+.modal-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.modal-fechar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 241, 242, 0.08);
+  border: 1px solid var(--vidro-borda);
+  color: var(--texto);
+  transition: background var(--t-rapido) ease, transform var(--t-rapido) ease;
+}
+
+.modal-fechar:hover {
+  background: rgba(225, 29, 72, 0.26);
+  transform: rotate(90deg);
+}
+
+.salvos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.salvos-vazio {
+  padding: 18px;
+  border-radius: var(--raio-md);
+  background: rgba(255, 241, 242, 0.04);
+  border: 1px dashed rgba(253, 164, 175, 0.24);
+  font-size: 0.92rem;
+  color: var(--texto-sec);
+  text-align: center;
+}
+
+.salvo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--raio-sm);
+  background: rgba(255, 241, 242, 0.055);
+  border: 1px solid rgba(253, 164, 175, 0.16);
+}
+
+.salvo-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.salvo-item small {
+  font-size: 0.8rem;
+  color: var(--ouro-claro);
+}
+
+.salvo-remover {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rose);
+  background: rgba(225, 29, 72, 0.14);
+}
+
+.salvo-remover:hover {
+  background: rgba(225, 29, 72, 0.28);
+}
+
+.modal-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.modal-acoes .btn-whatsapp {
+  flex: 1;
+}
+
+/* ==========================================================================
+   RODAPE, BOTAO FIXO MOBILE, ELASTICIDADE E BARRA DE ROLAGEM
+   ========================================================================== */
+
+.rodape {
+  border-top: 1px solid rgba(253, 164, 175, 0.14);
+  padding: 28px 0 40px;
+  background: rgba(7, 3, 7, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.rodape-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rodape span {
+  font-size: 0.9rem;
+  color: var(--texto-fraco);
+}
+
+.btn-fixo {
+  display: none;
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 55;
+  justify-content: center;
+  min-height: 52px;
+}
+
+.barra-rolagem {
+  position: fixed;
+  top: 0;
+  right: 5px;
+  width: 6px;
+  border-radius: var(--raio-pilula);
+  background: linear-gradient(180deg, #f5d598, #e11d48);
+  box-shadow: 0 0 12px rgba(225, 29, 72, 0.55);
+  z-index: 85;
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 260ms ease, width 180ms ease;
+}
+
+.barra-rolagem.visivel,
+.barra-rolagem:hover,
+.barra-rolagem.arrastando {
+  opacity: 0.86;
+}
+
+.barra-rolagem:hover,
+.barra-rolagem.arrastando {
+  width: 9px;
+  cursor: grabbing;
+}
+
+main {
+  transition: transform 320ms var(--curva-elastica);
+  will-change: transform;
+}
+
+.elastico-topo {
+  transform: translateY(10px);
+}
+
+.elastico-fim {
+  transform: translateY(-10px);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .hero-flex {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cards-flex,
+  .vantagens-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-lista {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding: 36px 0 46px;
+  }
+
+  .secao {
+    padding: 54px 0;
+  }
+
+  .cards-flex,
+  .vantagens-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-acoes .btn {
+    width: 100%;
+  }
+
+  .btn-topo {
+    display: none;
+  }
+
+  .btn-fixo {
+    display: inline-flex;
+  }
+
+  body {
+    padding-bottom: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-media img {
+    clip-path: none;
+    transform: none;
+  }
+}

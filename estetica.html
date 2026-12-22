@@ -3,18 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Studio Prime — Combos de Natal | Modelo Impulso Dev</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Studio Prime | Combos de Natal | Modelo Impulso Dev</title>
+  <meta name="description" content="Combos promocionais de Natal e Réveillon no Studio & Barbearia Prime. Escolha seu pacote, o melhor período e agende direto no WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/barra-demo.css">
+  <link rel="stylesheet" href="css/estetica.css">
 </head>
 <body class="tema-estetica">
 
+  <div class="fundo" aria-hidden="true">
+    <span class="brilho brilho-1"></span>
+    <span class="brilho brilho-2"></span>
+    <span class="brilho brilho-3"></span>
+    <span class="grade"></span>
+  </div>
+
   <div class="barra-demo">
-    <div class="container barra-demo-conteudo">
+    <div class="barra-demo-conteudo">
       <a href="index.html" class="barra-demo-voltar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
         Voltar para Impulso Dev
       </a>
-      <div class="barra-demo-links">
+      <div class="barra-demo-links com-pilula" id="barra-demo-links">
+        <span class="demo-pilula" aria-hidden="true"></span>
         <a href="moda.html">Moda Local</a>
         <a href="estetica.html" class="atual">Estética &amp; Barbearia</a>
         <a href="celulares.html">Assistência &amp; Acessórios</a>
@@ -22,15 +35,16 @@
     </div>
   </div>
 
-  <header class="cabecalho">
-    <div class="container cabecalho-conteudo">
+  <header class="cabecalho" id="cabecalho-studio">
+    <div class="container cabecalho-conteudo vidro">
       <a href="#combos" class="logo">
         <span class="logo-icone" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="6" cy="6" r="3"></circle>
             <circle cx="6" cy="18" r="3"></circle>
             <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
             <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
           </svg>
         </span>
         Studio &amp; Barbearia Prime
@@ -43,8 +57,8 @@
         </ul>
       </nav>
 
-      <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20agendar%20um%20Combo%20de%20Natal%20no%20Studio%20Prime." target="_blank" rel="noopener noreferrer" class="btn btn-primario">
-        Agendar Horário
+      <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20agendar%20um%20Combo%20de%20Natal%20no%20Studio%20Prime." target="_blank" rel="noopener noreferrer" class="btn btn-primario btn-topo" data-pulso>
+        <span class="btn-texto">Agendar Horário</span>
       </a>
     </div>
   </header>
@@ -53,139 +67,259 @@
     <section class="hero">
       <div class="container hero-flex">
         <div class="hero-texto">
-          <span class="badge-natal">Agenda Especial de Natal e Réveillon</span>
+          <span class="badge-natal vidro">
+            Agenda Especial de Natal
+            <span class="badge-div" aria-hidden="true"></span>
+            Réveillon 2026
+          </span>
           <h1>Chegue nas festas de fim de ano com o visual <span>impecável</span></h1>
           <p>
             Montamos 3 combos promocionais de Natal com tudo explicado de forma clara para você garantir seu horário sem esperar resposta no privado.
           </p>
 
           <div class="urgencia-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            Apenas 12 horários restantes para a semana do Natal (18/12 a 24/12)
+            <div class="urgencia-linha">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Apenas 12 horários restantes para a semana do Natal (18/12 a 24/12)
+            </div>
+            <div class="agenda-trilha" aria-hidden="true">
+              <div class="agenda-preenchimento"></div>
+            </div>
           </div>
 
           <div class="hero-acoes">
-            <a href="#combos" class="btn btn-primario">Ver os 3 combos promocionais</a>
-            <a href="#regras" class="btn btn-secundario">Ler regras da oferta</a>
+            <a href="#combos" class="btn btn-primario btn-grande" data-magnetico data-pulso>
+              <span class="btn-texto">Ver os 3 combos promocionais</span>
+            </a>
+            <a href="#regras" class="btn btn-secundario btn-grande">
+              <span class="btn-texto">Ler regras da oferta</span>
+            </a>
           </div>
         </div>
 
-        <aside class="hero-card-destaque">
+        <aside class="hero-card-destaque vidro">
           <span class="tag-secao">Atendimento com Hora Marcada</span>
           <h3>Sem filas no dia 24</h3>
           <p>Quem reserva o combo antecipado tem cadeira garantida e desconto exclusivo no pagamento via Pix.</p>
           <ul class="lista-itens">
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="check-item" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
               Profissionais especializados
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="check-item" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
               Ambiente climatizado e café cortesia
             </li>
             <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="check-item" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
               Opção de Vale-Presente digital ou impresso
             </li>
           </ul>
+          <div class="hero-card-rodape">
+            <span>Confirmação rápida</span>
+            <strong>Sinal de R$ 20 abatido no dia</strong>
+          </div>
         </aside>
       </div>
     </section>
 
     <section id="combos" class="secao secao-alt">
       <div class="container">
-        <div class="secao-cabecalho">
-          <span class="tag-secao">Pacotes Promocionais</span>
-          <h2>Escolha seu Combo de Natal</h2>
-          <p>Valores fechados com economia de até 35% em relação aos serviços avulsos.</p>
+        <div class="combos-topo">
+          <div class="secao-cabecalho">
+            <span class="tag-secao">Pacotes Promocionais</span>
+            <h2>Escolha seu Combo de Natal</h2>
+            <p>Valores fechados com economia de até 35% em relação aos serviços avulsos. Selecione o período preferido para já enviar no WhatsApp.</p>
+          </div>
+
+          <div class="periodo-bloco">
+            <span class="periodo-rotulo">Período preferido para agendar</span>
+            <div class="periodo-barra" id="periodo-barra" role="tablist" aria-label="Período preferido de atendimento">
+              <span class="periodo-pilula" aria-hidden="true"></span>
+              <button type="button" class="periodo-btn ativo" data-periodo="Manhã (09h às 12h)" role="tab" aria-selected="true">Manhã</button>
+              <button type="button" class="periodo-btn" data-periodo="Tarde (13h às 17h)" role="tab" aria-selected="false">Tarde</button>
+              <button type="button" class="periodo-btn" data-periodo="Noite (18h às 21h)" role="tab" aria-selected="false">Noite</button>
+              <button type="button" class="periodo-btn" data-periodo="Véspera 24/12 (08h às 15h)" role="tab" aria-selected="false">Dia 24/12</button>
+            </div>
+          </div>
         </div>
 
         <div class="cards-flex">
-          <article class="card">
-            <span class="badge-card">Combo 01 • Barbearia</span>
+          <article class="card vidro" data-combo="Combo Visual de Natal" data-preco="R$ 79,90" data-tipo="agendamento">
+            <div class="card-topo">
+              <span class="badge-card">Combo 01 | Barbearia</span>
+              <span class="duracao-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                1h média
+              </span>
+            </div>
+
             <h3>Combo Visual de Natal</h3>
             <p>Perfeito para estar alinhado para a ceia e fotos em família.</p>
+
             <ul class="lista-itens">
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Corte degradê ou social
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Barba completa com toalha quente
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Acabamento de sobrancelha
               </li>
             </ul>
-            <span class="card-info">Duração média: 1h</span>
-            <div class="precos">
-              <del class="preco-antigo">R$ 115,00</del>
-              <span class="preco-novo">R$ 79,90</span>
+
+            <div class="combo-detalhe" id="det-combo-1" aria-hidden="true">
+              <div>
+                <p class="combo-detalhe-texto">Inclui lavagem, finalização com pomada matte ou balm e café cortesia. Confirmação mediante sinal de R$ 20 abatido no valor final.</p>
+              </div>
             </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20agendar%20o%20Combo%20Visual%20de%20Natal%20por%20R$%2079,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Agendar este combo
-            </a>
+
+            <div class="precos-linha">
+              <div class="precos">
+                <del class="preco-antigo">R$ 115,00</del>
+                <span class="preco-novo">R$ 79,90</span>
+              </div>
+              <button type="button" class="btn-info-combo" data-detalhe="det-combo-1" aria-expanded="false" aria-controls="det-combo-1">
+                <span class="icone-estado" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </span>
+                <span class="info-combo-texto">Detalhes</span>
+              </button>
+            </div>
+
+            <div class="card-rodape-acoes">
+              <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20agendar%20o%20Combo%20Visual%20de%20Natal%20por%20R%24%2079%2C90%20no%20per%C3%ADodo%20da%20Manh%C3%A3%20(09h%20%C3%A0s%2012h)." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full btn-agendar" data-pulso>
+                <span class="btn-texto">Agendar este combo</span>
+              </a>
+              <button type="button" class="btn btn-personalizar btn-full" data-abrir-modal>
+                Escolher dia e personalizar
+              </button>
+            </div>
           </article>
 
-          <article class="card card-destaque">
-            <span class="badge-card">Mais Procurado • Estética</span>
+          <article class="card card-destaque vidro" data-combo="Combo Brilho Festivo" data-preco="R$ 149,90" data-tipo="agendamento">
+            <div class="card-topo">
+              <span class="badge-card">Mais Procurado | Estética</span>
+              <span class="duracao-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                1h40 média
+              </span>
+            </div>
+
             <h3>Combo Brilho Festivo</h3>
             <p>Cuidado completo para renovar a pele e realçar o olhar antes das festas.</p>
+
             <ul class="lista-itens">
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Limpeza de pele profunda
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Máscara de hidratação iluminadora
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Design de sobrancelhas com henna
               </li>
             </ul>
-            <span class="card-info">Duração média: 1h40</span>
-            <div class="precos">
-              <del class="preco-antigo">R$ 230,00</del>
-              <span class="preco-novo">R$ 149,90</span>
+
+            <div class="combo-detalhe" id="det-combo-2" aria-hidden="true">
+              <div>
+                <p class="combo-detalhe-texto">Protocolo suave com dermocosméticos calmantes para você sair sem vermelhidão excessiva. Ideal fazer de 2 a 4 dias antes da ceia.</p>
+              </div>
             </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20agendar%20o%20Combo%20Brilho%20Festivo%20por%20R$%20149,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Agendar este combo
-            </a>
+
+            <div class="precos-linha">
+              <div class="precos">
+                <del class="preco-antigo">R$ 230,00</del>
+                <span class="preco-novo">R$ 149,90</span>
+              </div>
+              <button type="button" class="btn-info-combo" data-detalhe="det-combo-2" aria-expanded="false" aria-controls="det-combo-2">
+                <span class="icone-estado" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </span>
+                <span class="info-combo-texto">Detalhes</span>
+              </button>
+            </div>
+
+            <div class="card-rodape-acoes">
+              <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20agendar%20o%20Combo%20Brilho%20Festivo%20por%20R%24%20149%2C90%20no%20per%C3%ADodo%20da%20Manh%C3%A3%20(09h%20%C3%A0s%2012h)." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full btn-agendar" data-pulso>
+                <span class="btn-texto">Agendar este combo</span>
+              </a>
+              <button type="button" class="btn btn-personalizar btn-full" data-abrir-modal>
+                Escolher dia e personalizar
+              </button>
+            </div>
           </article>
 
-          <article class="card">
-            <span class="badge-card">Combo 03 • Presente</span>
+          <article class="card vidro" data-combo="Vale-Presente Natal Prime" data-preco="R$ 119,90" data-tipo="vale">
+            <div class="card-topo">
+              <span class="badge-card">Combo 03 | Presente</span>
+              <span class="duracao-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+                Até 28/02/2027
+              </span>
+            </div>
+
             <h3>Vale-Presente Natal Prime</h3>
             <p>Surpreenda alguém especial com uma experiência de cuidado e relaxamento.</p>
+
             <ul class="lista-itens">
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Massagem relaxante de 50 minutos
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Spa dos pés com escalda-pés
               </li>
               <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="check-item" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
                 Cartão presente nominal com validade de 60 dias
               </li>
             </ul>
-            <span class="card-info">Uso livre até 28/02/2027</span>
-            <div class="precos">
-              <del class="preco-antigo">R$ 175,00</del>
-              <span class="preco-novo">R$ 119,90</span>
+
+            <div class="combo-detalhe" id="det-combo-3" aria-hidden="true">
+              <div>
+                <p class="combo-detalhe-texto">Enviamos a arte digital personalizada em PDF na hora ou preparamos o envelope físico dourado para retirada na recepção.</p>
+              </div>
             </div>
-            <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20comprar%20o%20Vale-Presente%20Natal%20Prime%20por%20R$%20119,90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
-              Garantir Vale-Presente
-            </a>
+
+            <div class="precos-linha">
+              <div class="precos">
+                <del class="preco-antigo">R$ 175,00</del>
+                <span class="preco-novo">R$ 119,90</span>
+              </div>
+              <button type="button" class="btn-info-combo" data-detalhe="det-combo-3" aria-expanded="false" aria-controls="det-combo-3">
+                <span class="icone-estado" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </span>
+                <span class="info-combo-texto">Detalhes</span>
+              </button>
+            </div>
+
+            <div class="card-rodape-acoes">
+              <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20garantir%20o%20Vale-Presente%20Natal%20Prime%20por%20R%24%20119%2C90." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full btn-agendar" data-pulso>
+                <span class="btn-texto">Garantir Vale-Presente</span>
+              </a>
+              <button type="button" class="btn btn-personalizar btn-full" data-abrir-modal>
+                Personalizar nome do cartão
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -193,26 +327,48 @@
 
     <section id="regras" class="secao">
       <div class="container">
-        <div class="secao-cabecalho">
+        <div class="secao-cabecalho" style="margin-bottom: 36px;">
           <span class="tag-secao">Transparência Total</span>
           <h2>Regras da Promoção e Horários</h2>
         </div>
 
-        <div class="cards-flex">
-          <article class="card">
-            <h3>Como confirmar o horário</h3>
-            <p>Para evitar faltas na semana do Natal, o agendamento é confirmado mediante sinal de R$ 20 via Pix, abatido do valor final no dia.</p>
-          </article>
+        <div class="regras-layout">
+          <div class="regras-lista">
+            <article class="regra-item">
+              <h3>Como confirmar o horário</h3>
+              <p>Para evitar faltas na semana do Natal, o agendamento é confirmado mediante sinal de R$ 20 via Pix, abatido do valor final no dia.</p>
+            </article>
 
-          <article class="card">
-            <h3>Reagendamento</h3>
-            <p>Caso precise mudar o dia, basta avisar no WhatsApp com no mínimo 12 horas de antecedência sem perder o valor promocional.</p>
-          </article>
+            <article class="regra-item">
+              <h3>Reagendamento sem prejuízo</h3>
+              <p>Caso precise mudar o dia, basta avisar no WhatsApp com no mínimo 12 horas de antecedência sem perder o valor promocional.</p>
+            </article>
 
-          <article class="card">
-            <h3>Horário Especial</h3>
-            <p>De 18/12 a 23/12 das 09h às 21h. Dia 24/12 (véspera) atendimento especial das 08h às 15h somente com hora marcada.</p>
-          </article>
+            <article class="regra-item">
+              <h3>Desconto extra no Pix</h3>
+              <p>Os combos promocionais já estão com até 35% de economia e aceitam Pix ou cartão. Quem paga via Pix antecipado garante prioridade no encaixe.</p>
+            </article>
+          </div>
+
+          <aside class="horarios-painel vidro">
+            <span class="tag-secao" style="margin-bottom: 0;">Funcionamento de Dezembro</span>
+            <h3>Horário Especial de Natal</h3>
+            <div class="horario-linha">
+              <span>18/12 a 23/12</span>
+              <strong>09h às 21h</strong>
+            </div>
+            <div class="horario-linha">
+              <span>24/12 (Véspera)</span>
+              <strong>08h às 15h</strong>
+            </div>
+            <div class="horario-linha">
+              <span>Validade do Vale-Presente</span>
+              <strong>Até 28/02/2027</strong>
+            </div>
+            <div class="horario-aviso">
+              Na véspera (24/12), atendemos exclusivamente com hora marcada para evitar filas.
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -220,10 +376,476 @@
 
   <footer class="rodape">
     <div class="container rodape-conteudo">
-      <span>Studio &amp; Barbearia Prime — Página Fictícia de Demonstração</span>
+      <span>Studio &amp; Barbearia Prime | Página Fictícia de Demonstração</span>
       <a href="index.html" class="btn btn-secundario">Voltar para a Impulso Dev</a>
     </div>
   </footer>
 
+  <a href="https://wa.me/5531997125387?text=Ol%C3%A1!%20Quero%20agendar%20um%20Combo%20de%20Natal%20no%20Studio%20Prime." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-fixo" data-pulso>
+    <span class="btn-texto">Agendar no WhatsApp</span>
+  </a>
+
+  <div class="modal-overlay" id="modal-agendar" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <div>
+          <span class="tag-secao" id="modal-subtitulo" style="margin-bottom: 4px;">Reserva rápida</span>
+          <h3 id="modal-titulo" style="font-size: 1.35rem;">Personalizar agendamento</h3>
+        </div>
+        <button type="button" class="modal-fechar" id="fechar-modal" aria-label="Fechar janela">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <label class="modal-label" id="modal-label-chips">Escolha o dia preferido</label>
+      <div class="modal-chips" id="modal-chips" role="group" aria-label="Opções rápidas">
+        <button type="button" class="modal-chip ativo" data-chip="Quinta ou Sexta">Qui / Sex</button>
+        <button type="button" class="modal-chip" data-chip="Sábado">Sábado</button>
+        <button type="button" class="modal-chip" data-chip="Segunda 22/12">Seg 22/12</button>
+        <button type="button" class="modal-chip" data-chip="Terça 23/12">Ter 23/12</button>
+        <button type="button" class="modal-chip" data-chip="Véspera 24/12">Dia 24/12</button>
+      </div>
+
+      <label class="modal-label" for="input-nome-reserva" id="modal-label-input">Seu nome</label>
+      <input class="modal-campo" id="input-nome-reserva" type="text" placeholder="Ex.: João Silva" autocomplete="name">
+
+      <div class="modal-previa" id="previa-reserva">
+        Olá! Quero agendar o Combo Visual de Natal por R$ 79,90.
+      </div>
+
+      <div class="modal-acoes">
+        <a href="https://wa.me/5531997125387" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="link-modal-zap" data-pulso>
+          <span class="btn-texto">Confirmar no WhatsApp</span>
+        </a>
+        <button type="button" class="btn btn-secundario" id="cancelar-modal">Voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="barra-rolagem" aria-hidden="true"></div>
+
+  <script>
+  (function () {
+    var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ponteiroFino = window.matchMedia('(pointer: fine)').matches;
+    var numeroZap = '5531997125387';
+
+    /* 1. Animacoes adaptativas em interacoes repetidas */
+    var interacoes = 0;
+    var timerAdapt = null;
+
+    function registrarInteracao() {
+      interacoes += 1;
+      if (interacoes >= 6) document.body.classList.add('modo-adaptativo');
+      clearTimeout(timerAdapt);
+      timerAdapt = setTimeout(function () {
+        interacoes = 0;
+        document.body.classList.remove('modo-adaptativo');
+      }, 6500);
+    }
+
+    /* 2. Reflexo especular dinamico no vidro (.vidro) */
+    if (ponteiroFino && !reduzMovimento) {
+      document.querySelectorAll('.vidro').forEach(function (el) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    }
+
+    /* 3. Helper de Pilula Deslizante (Sliding Tab Pill) com stagger de 90ms */
+    function inicializarPilula(container, seletorItens, seletorPilula, classeAtiva) {
+      if (!container) return null;
+      var pilula = container.querySelector(seletorPilula);
+      var itens = Array.prototype.slice.call(container.querySelectorAll(seletorItens));
+      if (!pilula || !itens.length) return null;
+
+      var ativo = container.querySelector('.' + classeAtiva) || itens[0];
+      var ultimoLeft = null;
+
+      function posicionar(alvo, imediato) {
+        if (!alvo) return;
+        var left = alvo.offsetLeft;
+        var right = container.scrollWidth - (alvo.offsetLeft + alvo.offsetWidth);
+
+        pilula.style.width = 'auto';
+        if (imediato || reduzMovimento || ultimoLeft === null) {
+          pilula.style.transition = 'none';
+          pilula.style.left = left + 'px';
+          pilula.style.right = right + 'px';
+          pilula.style.opacity = '1';
+          void pilula.offsetWidth;
+          pilula.style.transition = '';
+        } else {
+          var indoDireita = left > ultimoLeft;
+          var atraso = document.body.classList.contains('modo-adaptativo') ? '35ms' : '90ms';
+          pilula.style.transition = 'left 260ms cubic-bezier(0.22, 1, 0.36, 1) ' + (indoDireita ? atraso : '0ms') +
+            ', right 260ms cubic-bezier(0.22, 1, 0.36, 1) ' + (indoDireita ? '0ms' : atraso) +
+            ', opacity 180ms ease';
+          pilula.style.left = left + 'px';
+          pilula.style.right = right + 'px';
+          pilula.style.opacity = '1';
+        }
+        ultimoLeft = left;
+      }
+
+      posicionar(ativo, true);
+
+      itens.forEach(function (item) {
+        item.addEventListener('pointerenter', function () { posicionar(item, false); });
+        item.addEventListener('focus', function () { posicionar(item, false); });
+      });
+
+      container.addEventListener('pointerleave', function () {
+        posicionar(ativo, false);
+      });
+
+      window.addEventListener('resize', function () {
+        posicionar(ativo, true);
+      });
+
+      return {
+        definirAtivo: function (novo) {
+          ativo = novo;
+          posicionar(ativo, false);
+        }
+      };
+    }
+
+    inicializarPilula(document.getElementById('barra-demo-links'), 'a', '.demo-pilula', 'atual');
+    var controlePeriodo = inicializarPilula(document.getElementById('periodo-barra'), '.periodo-btn', '.periodo-pilula', 'ativo');
+
+    /* 4. Seletor de periodo que atualiza automaticamente os links dos combos (Lei de Tesler) */
+    var periodoAtual = 'Manhã (09h às 12h)';
+    var botoesPeriodo = document.querySelectorAll('.periodo-btn');
+    var cardsCombo = document.querySelectorAll('#combos .card');
+
+    function atualizarLinksCombos() {
+      cardsCombo.forEach(function (card) {
+        var combo = card.getAttribute('data-combo') || 'Combo de Natal';
+        var preco = card.getAttribute('data-preco') || '';
+        var tipo = card.getAttribute('data-tipo') || 'agendamento';
+        var link = card.querySelector('.btn-agendar');
+        if (!link) return;
+
+        var texto = tipo === 'vale'
+          ? 'Olá! Quero garantir o ' + combo + ' por ' + preco + ' para presentear neste Natal.'
+          : 'Olá! Quero agendar o ' + combo + ' por ' + preco + ' com preferência para ' + periodoAtual + '.';
+
+        link.href = 'https://wa.me/' + numeroZap + '?text=' + encodeURIComponent(texto);
+      });
+    }
+
+    atualizarLinksCombos();
+
+    botoesPeriodo.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        registrarInteracao();
+        periodoAtual = btn.getAttribute('data-periodo') || periodoAtual;
+        botoesPeriodo.forEach(function (b) {
+          var sel = b === btn;
+          b.classList.toggle('ativo', sel);
+          b.setAttribute('aria-selected', sel ? 'true' : 'false');
+        });
+        if (controlePeriodo) controlePeriodo.definirAtivo(btn);
+        atualizarLinksCombos();
+      });
+    });
+
+    /* 5. Continuidade visual + Transicao de estado com desfoque nos detalhes do combo */
+    var iconeMais = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+    var iconeMenos = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+
+    document.querySelectorAll('[data-detalhe]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        registrarInteracao();
+        var alvo = document.getElementById(btn.getAttribute('data-detalhe'));
+        var card = btn.closest('.card');
+        var icone = btn.querySelector('.icone-estado');
+        var rotulo = btn.querySelector('.info-combo-texto');
+        if (!alvo || !card) return;
+
+        var abrir = !card.classList.contains('card-expandido');
+        card.classList.toggle('card-expandido', abrir);
+        btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+        alvo.setAttribute('aria-hidden', abrir ? 'false' : 'true');
+
+        if (icone) {
+          icone.classList.add('trocando');
+          setTimeout(function () {
+            icone.innerHTML = abrir ? iconeMenos : iconeMais;
+            icone.classList.remove('trocando');
+          }, reduzMovimento ? 0 : 120);
+        }
+        if (rotulo) rotulo.textContent = abrir ? 'Fechar' : 'Detalhes';
+      });
+    });
+
+    /* 6. Foco visual (Modal de agendamento / Vale-Presente) + Lei de Postel */
+    var modal = document.getElementById('modal-agendar');
+    var modalSubtitulo = document.getElementById('modal-subtitulo');
+    var modalTitulo = document.getElementById('modal-titulo');
+    var modalLabelChips = document.getElementById('modal-label-chips');
+    var modalChipsBox = document.getElementById('modal-chips');
+    var modalLabelInput = document.getElementById('modal-label-input');
+    var inputNome = document.getElementById('input-nome-reserva');
+    var previaReserva = document.getElementById('previa-reserva');
+    var linkModalZap = document.getElementById('link-modal-zap');
+    var btnFecharModal = document.getElementById('fechar-modal');
+    var btnCancelarModal = document.getElementById('cancelar-modal');
+    var ultimoFoco = null;
+
+    var estadoModal = {
+      combo: 'Combo Visual de Natal',
+      preco: 'R$ 79,90',
+      tipo: 'agendamento',
+      chip: 'Quinta ou Sexta'
+    };
+
+    var opcoesDias = [
+      { texto: 'Qui / Sex', valor: 'Quinta ou Sexta' },
+      { texto: 'Sábado', valor: 'Sábado' },
+      { texto: 'Seg 22/12', valor: 'Segunda 22/12' },
+      { texto: 'Ter 23/12', valor: 'Terça 23/12' },
+      { texto: 'Dia 24/12', valor: 'Véspera 24/12' }
+    ];
+
+    var opcoesVale = [
+      { texto: 'Cartão Digital (PDF)', valor: 'Cartão Digital em PDF' },
+      { texto: 'Envelope Impresso', valor: 'Envelope Impresso na loja' }
+    ];
+
+    function atualizarPreviaModal() {
+      /* Lei de Postel: normaliza espacos extras e pontuacao solta no nome */
+      var nomeLimpo = (inputNome ? inputNome.value : '').replace(/\s+/g, ' ').replace(/^[.,;:\-\s]+|[.,;:\-\s]+$/g, '');
+      var texto = '';
+
+      if (estadoModal.tipo === 'vale') {
+        texto = 'Olá! Quero comprar o ' + estadoModal.combo + ' (' + estadoModal.preco + ') no formato ' + estadoModal.chip +
+          (nomeLimpo ? ' em nome de ' + nomeLimpo : '') + '.';
+      } else {
+        texto = 'Olá!' + (nomeLimpo ? ' Me chamo ' + nomeLimpo + ' e quero' : ' Quero') +
+          ' agendar o ' + estadoModal.combo + ' (' + estadoModal.preco + ') para ' + estadoModal.chip +
+          ', no período: ' + periodoAtual + '.';
+      }
+
+      if (previaReserva) previaReserva.textContent = texto;
+      if (linkModalZap) {
+        linkModalZap.href = 'https://wa.me/' + numeroZap + '?text=' + encodeURIComponent(texto);
+      }
+    }
+
+    function montarChipsModal(lista) {
+      if (!modalChipsBox) return;
+      modalChipsBox.innerHTML = '';
+      estadoModal.chip = lista[0].valor;
+
+      lista.forEach(function (item, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'modal-chip' + (idx === 0 ? ' ativo' : '');
+        b.textContent = item.texto;
+        b.addEventListener('click', function () {
+          registrarInteracao();
+          modalChipsBox.querySelectorAll('.modal-chip').forEach(function (c) { c.classList.remove('ativo'); });
+          b.classList.add('ativo');
+          estadoModal.chip = item.valor;
+          atualizarPreviaModal();
+        });
+        modalChipsBox.appendChild(b);
+      });
+    }
+
+    function abrirModalParaCard(card) {
+      if (!modal || !card) return;
+      ultimoFoco = document.activeElement;
+      estadoModal.combo = card.getAttribute('data-combo') || 'Combo de Natal';
+      estadoModal.preco = card.getAttribute('data-preco') || '';
+      estadoModal.tipo = card.getAttribute('data-tipo') || 'agendamento';
+
+      if (estadoModal.tipo === 'vale') {
+        if (modalSubtitulo) modalSubtitulo.textContent = estadoModal.combo + ' | ' + estadoModal.preco;
+        if (modalTitulo) modalTitulo.textContent = 'Personalizar Vale-Presente';
+        if (modalLabelChips) modalLabelChips.textContent = 'Formato do cartão';
+        if (modalLabelInput) modalLabelInput.textContent = 'Nome de quem vai receber o presente';
+        if (inputNome) inputNome.placeholder = 'Ex.: Maria Clara';
+        montarChipsModal(opcoesVale);
+      } else {
+        if (modalSubtitulo) modalSubtitulo.textContent = estadoModal.combo + ' | ' + estadoModal.preco;
+        if (modalTitulo) modalTitulo.textContent = 'Escolher dia do agendamento';
+        if (modalLabelChips) modalLabelChips.textContent = 'Dia preferido (Período: ' + periodoAtual + ')';
+        if (modalLabelInput) modalLabelInput.textContent = 'Seu nome';
+        if (inputNome) inputNome.placeholder = 'Ex.: João Silva';
+        montarChipsModal(opcoesDias);
+      }
+
+      if (inputNome) inputNome.value = '';
+      atualizarPreviaModal();
+
+      modal.classList.add('ativo');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(function () {
+        if (inputNome) inputNome.focus();
+      }, 120);
+    }
+
+    function fecharModal() {
+      if (!modal) return;
+      modal.classList.remove('ativo');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (ultimoFoco && typeof ultimoFoco.focus === 'function') ultimoFoco.focus();
+    }
+
+    document.querySelectorAll('[data-abrir-modal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        registrarInteracao();
+        abrirModalParaCard(btn.closest('.card'));
+      });
+    });
+
+    if (inputNome) inputNome.addEventListener('input', atualizarPreviaModal);
+    if (btnFecharModal) btnFecharModal.addEventListener('click', fecharModal);
+    if (btnCancelarModal) btnCancelarModal.addEventListener('click', fecharModal);
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) fecharModal();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal && modal.classList.contains('ativo')) {
+        fecharModal();
+      }
+    });
+
+    /* 7. Feedback visual (pulso) e botao magnetico */
+    document.querySelectorAll('[data-pulso]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        registrarInteracao();
+        if (reduzMovimento) return;
+        btn.classList.remove('btn-pulso');
+        void btn.offsetWidth;
+        btn.classList.add('btn-pulso');
+      });
+    });
+
+    if (ponteiroFino && !reduzMovimento) {
+      document.querySelectorAll('[data-magnetico]').forEach(function (btn) {
+        var label = btn.querySelector('.btn-texto');
+        btn.addEventListener('pointermove', function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          var fator = document.body.classList.contains('modo-adaptativo') ? 0.08 : 0.16;
+          btn.style.transform = 'translate3d(' + (dx * fator).toFixed(1) + 'px, ' + (dy * fator).toFixed(1) + 'px, 0)';
+          if (label) {
+            label.style.transform = 'translate3d(' + (dx * fator * 0.65).toFixed(1) + 'px, ' + (dy * fator * 0.65).toFixed(1) + 'px, 0)';
+          }
+        });
+        btn.addEventListener('pointerleave', function () {
+          btn.style.transform = '';
+          if (label) label.style.transform = '';
+        });
+      });
+    }
+
+    /* 8. Elasticidade nos limites de rolagem */
+    var principal = document.querySelector('main');
+    var timerElastico = null;
+    if (principal && !reduzMovimento) {
+      window.addEventListener('wheel', function (e) {
+        var noTopo = window.scrollY <= 0 && e.deltaY < -18;
+        var noFim = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 2) && e.deltaY > 18;
+        if (!noTopo && !noFim) return;
+
+        principal.classList.toggle('elastico-topo', noTopo);
+        principal.classList.toggle('elastico-fim', noFim);
+        clearTimeout(timerElastico);
+        timerElastico = setTimeout(function () {
+          principal.classList.remove('elastico-topo', 'elastico-fim');
+        }, 220);
+      }, { passive: true });
+    }
+
+    /* 9. Barra de rolagem customizada + cabecalho inteligente */
+    var cabecalho = document.getElementById('cabecalho-studio');
+    var barra = document.querySelector('.barra-rolagem');
+    var ultimoY = window.scrollY;
+    var temporizador = null;
+    var arrastando = false;
+
+    function atualizarBarra() {
+      if (!barra) return;
+      var alturaPagina = document.documentElement.scrollHeight;
+      var alturaTela = window.innerHeight;
+      var maximo = alturaPagina - alturaTela;
+      if (maximo <= 0) {
+        barra.style.display = 'none';
+        return;
+      }
+      barra.style.display = 'block';
+      var alturaPolegar = Math.max(44, (alturaTela / alturaPagina) * alturaTela);
+      var topoPolegar = (window.scrollY / maximo) * (alturaTela - alturaPolegar);
+      barra.style.height = alturaPolegar + 'px';
+      barra.style.transform = 'translateY(' + topoPolegar + 'px)';
+    }
+
+    function mostrarBarra() {
+      if (!barra) return;
+      barra.classList.add('visivel');
+      clearTimeout(temporizador);
+      temporizador = setTimeout(function () {
+        if (!arrastando) barra.classList.remove('visivel');
+      }, 900);
+    }
+
+    function moverPara(yMouse) {
+      var alturaTela = window.innerHeight;
+      var alturaPolegar = barra.offsetHeight;
+      var proporcao = (yMouse - alturaPolegar / 2) / (alturaTela - alturaPolegar);
+      proporcao = Math.max(0, Math.min(1, proporcao));
+      var maximo = document.documentElement.scrollHeight - alturaTela;
+      window.scrollTo(0, proporcao * maximo);
+    }
+
+    if (barra) {
+      barra.addEventListener('pointerdown', function (e) {
+        arrastando = true;
+        barra.classList.add('arrastando');
+        barra.setPointerCapture(e.pointerId);
+        moverPara(e.clientY);
+      });
+      barra.addEventListener('pointermove', function (e) {
+        if (arrastando) moverPara(e.clientY);
+      });
+      barra.addEventListener('pointerup', function () {
+        arrastando = false;
+        barra.classList.remove('arrastando');
+        mostrarBarra();
+      });
+    }
+
+    atualizarBarra();
+    window.addEventListener('resize', atualizarBarra);
+
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      atualizarBarra();
+      mostrarBarra();
+
+      if (cabecalho) {
+        if (y < 100 || y < ultimoY - 4) {
+          cabecalho.classList.remove('oculto');
+        } else if (y > ultimoY + 4) {
+          cabecalho.classList.add('oculto');
+        }
+      }
+      ultimoY = y;
+    }, { passive: true });
+  })();
+  </script>
 </body>
 </html>

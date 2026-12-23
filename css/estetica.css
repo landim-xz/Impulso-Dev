@@ -1432,3 +1432,12 @@ a:focus-visible, button:focus-visible {
   .barra-demo-links::-webkit-scrollbar { display: none; }
   .barra-demo-links > * { flex-shrink: 0; }
 }
+
+/* Precos sem quebrar linha nos cartoes */
+.precos-linha { flex-wrap: nowrap; }
+.precos { flex-wrap: nowrap; white-space: nowrap; }
+.preco-antigo, .preco-novo { white-space: nowrap; }
+@media (max-width: 1100px) {
+  .preco-novo { font-size: 1.55rem; }
+}
+.precos, .preco-antigo, .preco-novo { flex-shrink: 0; }

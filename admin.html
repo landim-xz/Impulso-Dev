@@ -95,8 +95,26 @@
           </button>
         </div>
 
-        <div class="produtos-grid" id="lista-produtos">
-          <p class="campo-ajuda">Carregando itens...</p>
+        <div class="produtos-grid" id="lista-produtos" aria-busy="true">
+          <div class="skeleton-item" aria-hidden="true">
+            <div class="skeleton-bloco skeleton-foto"></div>
+            <div class="skeleton-bloco skeleton-linha"></div>
+            <div class="skeleton-bloco skeleton-linha curta"></div>
+            <div class="skeleton-bloco skeleton-botao"></div>
+          </div>
+          <div class="skeleton-item" aria-hidden="true">
+            <div class="skeleton-bloco skeleton-foto"></div>
+            <div class="skeleton-bloco skeleton-linha"></div>
+            <div class="skeleton-bloco skeleton-linha curta"></div>
+            <div class="skeleton-bloco skeleton-botao"></div>
+          </div>
+          <div class="skeleton-item" aria-hidden="true">
+            <div class="skeleton-bloco skeleton-foto"></div>
+            <div class="skeleton-bloco skeleton-linha"></div>
+            <div class="skeleton-bloco skeleton-linha curta"></div>
+            <div class="skeleton-bloco skeleton-botao"></div>
+          </div>
+          <p class="skeleton-status" role="status">Carregando itens...</p>
         </div>
       </section>
 
@@ -437,10 +455,22 @@
       mostrarToast('Dados da loja salvos.', 'sucesso');
     });
 
+    /* Skeleton da lista enquanto os produtos carregam do banco */
+    function mostrarSkeletonProdutos() {
+      var item = '<div class="skeleton-item" aria-hidden="true">' +
+        '<div class="skeleton-bloco skeleton-foto"></div>' +
+        '<div class="skeleton-bloco skeleton-linha"></div>' +
+        '<div class="skeleton-bloco skeleton-linha curta"></div>' +
+        '<div class="skeleton-bloco skeleton-botao"></div></div>';
+      listaProdutos.setAttribute('aria-busy', 'true');
+      listaProdutos.innerHTML = item + item + item +
+        '<p class="skeleton-status" role="status">Carregando itens...</p>';
+    }
+
     /* Produtos */
     async function carregarProdutos() {
       if (!lojaAtiva) return;
-      listaProdutos.innerHTML = '<p class="campo-ajuda">Carregando itens...</p>';
+      mostrarSkeletonProdutos();
 
       var resp = await supabase
         .from('produtos')
@@ -450,8 +480,11 @@
         .order('ordem', { ascending: true })
         .order('created_at', { ascending: false });
 
+      listaProdutos.removeAttribute('aria-busy');
       if (resp.error) {
         mostrarToast('Erro ao carregar produtos: ' + resp.error.message, 'erro');
+        listaProdutos.innerHTML = '<p class="campo-ajuda">Não foi possível carregar os itens agora. ' +
+          '<button type="button" class="btn btn-secundario btn-icone" data-acao="recarregar">Tentar de novo</button></p>';
         return;
       }
 
@@ -641,6 +674,10 @@
       if (!btn) return;
 
       var acao = btn.getAttribute('data-acao');
+      if (acao === 'recarregar') {
+        await carregarProdutos();
+        return;
+      }
       var id = btn.getAttribute('data-id');
       var item = produtosCache.find(function (p) { return p.id === id; });
       if (!item) return;

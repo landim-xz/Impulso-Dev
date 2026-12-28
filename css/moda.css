@@ -1498,3 +1498,101 @@ a:focus-visible, button:focus-visible {
   .barra-demo-links::-webkit-scrollbar { display: none; }
   .barra-demo-links > * { flex-shrink: 0; }
 }
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+.skeleton-card {
+  border-radius: 18px;
+  padding: 14px;
+  background: rgba(255, 244, 227, 0.06);
+  border: 1px solid rgba(255, 244, 227, 0.12);
+}
+.skeleton-bloco {
+  border-radius: 12px;
+  background: linear-gradient(100deg, rgba(255,244,227,.08) 40%, rgba(255,244,227,.18) 50%, rgba(255,244,227,.08) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-brilho 1.4s ease-in-out infinite;
+}
+.skeleton-foto { aspect-ratio: 1 / 1; margin-bottom: 12px; }
+.skeleton-linha { height: 14px; margin-bottom: 8px; }
+.skeleton-linha.curta { width: 55%; }
+@keyframes skeleton-brilho {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bloco { animation: none; }
+}
+/* ==========================================================================
+   SKELETON DE CARREGAMENTO (textos e produtos vindos do banco)
+   Enquanto body.carregando-loja, os textos que o banco sobrescreve ficam
+   cobertos por blocos, sem piscar campanha antiga, e a grade real some
+   atras dos cards skeleton. O JS remove a classe quando o banco responde
+   (ou no prazo maximo, com aviso amigavel).
+   ========================================================================== */
+body.carregando-loja [data-vitrine-grid] { display: none; }
+body.carregando-loja [data-loja-selo],
+body.carregando-loja [data-loja-titulo],
+body.carregando-loja [data-loja-subtitulo],
+body.carregando-loja [data-loja-urgencia],
+body.carregando-loja [data-loja-entrega],
+body.carregando-loja [data-loja-troca] {
+  color: transparent !important;
+  border-radius: 10px;
+  background: linear-gradient(100deg, rgba(255,228,230,.08) 40%, rgba(255,228,230,.2) 50%, rgba(255,228,230,.08) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-brilho 1.4s ease-in-out infinite;
+  user-select: none;
+}
+body.carregando-loja [data-loja-titulo] { min-height: 2.2em; }
+body.carregando-loja [data-loja-subtitulo] { min-height: 3em; }
+.skeleton-card {
+  padding: 20px;
+  border-radius: var(--raio-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.skeleton-bloco {
+  border-radius: 12px;
+  background: linear-gradient(100deg, rgba(255,228,230,.08) 40%, rgba(255,228,230,.2) 50%, rgba(255,228,230,.08) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-brilho 1.4s ease-in-out infinite;
+}
+.skeleton-foto { aspect-ratio: 1 / 1; }
+.skeleton-linha { height: 16px; }
+.skeleton-linha.curta { width: 60%; }
+.skeleton-preco { height: 24px; width: 45%; }
+.skeleton-botao { height: 48px; border-radius: var(--raio-pilula); margin-top: auto; }
+.skeleton-status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skeleton-erro {
+  margin: 0 auto 34px;
+  padding: 16px 20px;
+  border-radius: var(--raio-md);
+  border: 1px solid var(--vidro-borda);
+  color: var(--texto-sec);
+  text-align: center;
+}
+.skeleton-erro.oculto { display: none; }
+@keyframes skeleton-brilho {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bloco,
+  body.carregando-loja [data-loja-selo],
+  body.carregando-loja [data-loja-titulo],
+  body.carregando-loja [data-loja-subtitulo],
+  body.carregando-loja [data-loja-urgencia],
+  body.carregando-loja [data-loja-entrega],
+  body.carregando-loja [data-loja-troca] { animation: none; }
+}

@@ -1,1145 +1,329 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impulso Dev | Sua loja vendendo pelo WhatsApp</title>
-<meta name="description" content="Landing page profissional para o seu comércio vender pelo WhatsApp. Opção Vitrine Pronta sem mensalidade ou Vitrine Editável com painel próprio.">
-<link rel="canonical" href="https://impulsodev.netlify.app/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Impulso Dev">
-<meta property="og:title" content="Impulso Dev | Sua loja vendendo pelo WhatsApp">
-<meta property="og:description" content="Landing page profissional para o seu comércio vender pelo WhatsApp. Opção Vitrine Pronta sem mensalidade ou Vitrine Editável com painel próprio.">
-<meta property="og:url" content="https://impulsodev.netlify.app/">
-<meta property="og:image" content="https://impulsodev.netlify.app/img/camisa-oversized.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Landing page profissional para o seu comércio vender pelo WhatsApp. Opção Vitrine Pronta sem mensalidade ou Vitrine Editável com painel próprio." />
+<link rel="canonical" href="https://impulsodev.netlify.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Impulso Dev" />
+<meta property="og:title" content="Impulso Dev | Sua loja vendendo pelo WhatsApp" />
+<meta property="og:description" content="Landing page profissional para o seu comércio vender pelo WhatsApp. Opção Vitrine Pronta sem mensalidade ou Vitrine Editável com painel próprio." />
+<meta property="og:url" content="https://impulsodev.netlify.app/" />
+<meta property="og:image" content="https://impulsodev.netlify.app/img/camisa-oversized.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Impulso Dev | Sua loja vendendo pelo WhatsApp" />
+<meta name="twitter:description" content="Landing page profissional para o seu comércio vender pelo WhatsApp. Opção Vitrine Pronta sem mensalidade ou Vitrine Editável com painel próprio." />
+<meta name="twitter:image" content="https://impulsodev.netlify.app/img/camisa-oversized.jpg" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Impulso Dev","description":"Landing pages para comércios locais venderem pelo WhatsApp.","url":"https://impulsodev.netlify.app/","areaServed":"Belo Horizonte, MG","sameAs":["https://www.instagram.com/impulsodev.web/"]}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Impulso Dev","description":"Landing pages para comércios locais venderem pelo WhatsApp.","url":"https://impulsodev.netlify.app/","sameAs":["https://www.instagram.com/impulsodev.web/"]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script>
-(function () {
-  try {
-    var salvo = localStorage.getItem('impulso-tema');
-    var prefereClaro = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-    var tema = (salvo === 'light' || salvo === 'dark') ? salvo : (prefereClaro ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', tema);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
-})();
-</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23161d52'/%3E%3Cpolygon points='13 2 5 14 11 14 10 22 19 10 13 10' fill='%23ff6b4a'/%3E%3C/svg%3E" />
+<title>Impulso Dev | Sua loja vendendo pelo WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<div class="fundo" aria-hidden="true">
-  <span class="aurora"></span>
-  <span class="brilho brilho-1"></span>
-  <span class="brilho brilho-2"></span>
-  <span class="brilho brilho-3"></span>
-  <span class="grade"></span>
-</div>
+<!-- símbolo do raio, reutilizado como assinatura visual -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13.2 1.6 4.4 13.6h6.4l-1.5 8.8L19.6 10h-6.6l.2-8.4Z"/></symbol>
+    <symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></symbol>
+    <symbol id="shirt" viewBox="0 0 24 24"><path d="M8.6 3.2 3 7.1l2.2 3.4L7 9.4V21h10V9.4l1.8 1.1L21 7.1l-5.6-3.9a3.4 3.4 0 0 1-6.8 0Z"/></symbol>
+    <symbol id="scissors" viewBox="0 0 24 24"><path d="M9.6 12.6 20.8 3.4a1 1 0 0 0-1.3-1.5L8.6 10.6 4.9 3.9a1 1 0 1 0-1.7 1L7.4 12 3.2 19.1a1 1 0 1 0 1.7 1l3.7-6.7 10.9 8.7a1 1 0 0 0 1.3-1.5L9.6 12.6ZM5.5 21a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></symbol>
+    <symbol id="phone-icon" viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2.2 17.4h3.6v1.6h-3.6v-1.6ZM8 4v13.6h8V4H8Z"/></symbol>
+  </defs>
+    <symbol id="person" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-3.9 0-8 2-8 4.5V21h16v-2.5C20 16 15.9 14 12 14Z"/></symbol>
+  </svg>
 
-<header class="topo">
-  <div class="container topo-interno vidro">
-    <a class="logo" href="index.html">
-      <span class="logo-icone" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-      </span>
-      Impulso&nbsp;Dev
+<header id="header">
+  <div class="wrap bar">
+    <a class="logo" href="#topo" aria-label="Impulso Dev — início">
+      <span class="logo-mark"><svg><use href="#bolt"/></svg></span>
+      <span class="logo-name">Impulso<em>Dev</em></span>
     </a>
-
-    <nav class="menu" aria-label="Navegação principal">
-      <span class="menu-pilula" aria-hidden="true"></span>
-      <a href="#exemplos" class="ativo">Exemplos</a>
+    <nav aria-label="Seções">
+      <a href="#nichos">Exemplos</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#preco">Planos</a>
-      <a href="#duvidas">Dúvidas</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
     </nav>
-
-    <div class="topo-acoes">
-      <button type="button" class="tema-toggle" id="tema-toggle" role="switch" aria-checked="false" aria-label="Alternar entre tema escuro e claro">
-        <span class="tema-thumb" id="tema-thumb" aria-hidden="true">
-          <span class="tema-icone" id="tema-icone">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          </span>
-        </span>
-      </button>
-
-      <a class="btn btn-marca btn-topo" data-pulso href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev!%20Quero%20saber%20sobre%20os%20planos%20de%20p%C3%A1gina%20para%20minha%20loja." target="_blank" rel="noopener noreferrer">
-        <span class="btn-texto">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          Falar no WhatsApp
-        </span>
-      </a>
-    </div>
+    <a class="btn btn-zap btn-header" href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev%21%20Quero%20saber%20sobre%20os%20planos%20de%20p%C3%A1gina%20para%20minha%20loja." target="_blank" rel="noopener">
+      <svg><use href="#zap"/></svg> <span class="long">Chamar no&nbsp;</span>WhatsApp
+    </a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="container hero-grade">
-      <div class="hero-texto">
-        <span class="selo vidro">
-          <span class="selo-icone" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
-          </span>
-          Comece 2027 vendendo
-          <span class="selo-div" aria-hidden="true"></span>
-          Vagas de janeiro abertas
-        </span>
+<main id="topo">
 
-        <h1>Sua loja vendendo pelo <span class="gradiente">WhatsApp</span>, sem você ficar <span class="cursiva gradiente">refém</span> do celular.</h1>
-        <p class="hero-sub">Uma página profissional com seus produtos, preços e regras. O cliente vê, escolhe e já chega na conversa pronto pra comprar, sem "qual o valor?" cem vezes por dia.</p>
-
-        <div class="hero-acoes">
-          <a class="btn btn-marca btn-grande" data-magnetico data-pulso href="#preco">
-            <span class="btn-texto">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              Ver planos
-              <span class="btn-preco">a partir de R$ 250</span>
-            </span>
-          </a>
-          <a class="btn btn-vidro btn-grande" href="#exemplos">
-            <span class="btn-texto">Ver exemplos ao vivo</span>
-          </a>
+  <!-- ================= HERO ================= -->
+  <div class="hero grain">
+    <svg class="hero-bolt-bg" aria-hidden="true"><use href="#bolt"/></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>
+          <span class="line">Sua loja</span>
+          <span class="line coral">vendendo</span>
+          <span class="line outline">pelo WhatsApp</span>
+          <span class="small">sem você ficar <b>refém do celular</b>.</span>
+        </h1>
+        <p class="hero-sub">Uma vitrine online com seus produtos, fotos e preços. O cliente escolhe, clica e o pedido <strong>já chega pronto na sua conversa</strong> — sem você responder a mesma pergunta o dia inteiro.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-zap" href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev%21%20Quero%20uma%20vitrine%20para%20minha%20loja%20vender%20pelo%20WhatsApp." target="_blank" rel="noopener"><svg><use href="#zap"/></svg> Quero minha vitrine</a>
+          <a class="btn btn-ghost" href="#planos">Ver os planos</a>
         </div>
-
-        <ul class="hero-provas">
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Pronta a partir de 3 dias úteis
-          </li>
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Opção com painel editável
-          </li>
-          <li>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            Sem mensalidade obrigatória
-          </li>
-        </ul>
       </div>
 
-      <div class="hero-visual" id="hero-visual" aria-hidden="true">
-        <div class="palco-celular" id="palco-celular">
-          <div class="celular-aura"></div>
-
-          <div class="celular vidro">
-            <div class="celular-topo">
-              <span class="avatar">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-              </span>
+      <div class="phone-zone">
+        <div class="phone-disc" aria-hidden="true"></div>
+        <div class="phone-tilt" id="phoneTilt">
+        <div class="phone">
+          <p class="sr-only">Exemplo de conversa no celular do dono da loja: o cliente pede pela vitrine, o pedido chega pronto com produto, tamanho e valor, e a loja só confirma a entrega.</p>
+          <div class="phone-screen" id="chatScreen" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="chat-head">
+              <span class="chat-avatar"><svg><use href="#person"/></svg></span>
               <div>
-                <strong>Sua Loja</strong>
-                <small class="celular-status" id="celular-status">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  online agora
-                </small>
+                <div class="chat-name">Seu cliente</div>
+                <div class="chat-status"><i></i> online agora</div>
               </div>
             </div>
-
-            <div class="celular-chat">
-              <div class="bolha bolha-cliente" data-msg="1">Oi! Vi a página de vocês e quero o combo da promoção!</div>
-              <div class="bolha bolha-loja" data-msg="2">Perfeito! Te passo os detalhes e já reservo o seu.</div>
-              <div class="bolha bolha-cliente" data-msg="3">Fechado, pode reservar!</div>
-              <div class="digitando" id="indicador-digitando">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="chat-body">
+              <span class="day-chip">HOJE</span>
+              <div class="msg in" data-msg>Oi! Vi esse na vitrine e quero pedir.</div>
+              <div class="msg in" data-msg>
+                <span class="order-tag"><svg><use href="#bolt"/></svg> Pedido da vitrine</span>
+                <div class="order-name">Vestido Midi</div>
+                <div class="order-row"><span>Tamanho M</span><b>R$ 89,90</b></div>
               </div>
+              <div class="msg out" data-msg>Perfeito! Já separei o seu. Quer entrega ou retirada?<span class="msg-meta">&#10003;&#10003;</span></div>
+              <div class="msg in" data-msg>Entrega, por favor!</div>
             </div>
-
-            <div class="celular-rodape">
-              <span class="campo" id="campo-chat">Mensagem</span>
-              <span class="enviar" id="btn-enviar-chat">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l2.9 6.9L14 12l-7.7 1.5z"/></svg>
-              </span>
+            <div class="chat-input">
+              <span class="input-pill">Mensagem</span>
+              <span class="send-btn"><svg><use href="#zap"/></svg></span>
             </div>
           </div>
-
-          <div class="flutuante flutuante-1 vidro">
-            <strong>R$ 250</strong>
-            <small>plano inicial</small>
-          </div>
-          <div class="flutuante flutuante-2 vidro">
-            <strong>3 a 5 dias</strong>
-            <small>pra ficar pronta</small>
-          </div>
+        </div>
         </div>
       </div>
     </div>
 
-    <div class="container">
-      <div class="faixa vidro" aria-label="Ramos atendidos">
-        <div class="faixa-grupo">
-          <span>Moda</span>
-          <span>Barbearias</span>
-          <span>Estética</span>
-          <span>Celulares</span>
-          <span>Padarias</span>
-          <span>Pet shops</span>
-          <span>Docerias</span>
-          <span>Oficinas</span>
-          <span>Perfumarias</span>
-          <span>Óticas</span>
-          <span>Restaurantes</span>
-          <span>Papelarias</span>
-        </div>
-        <div class="faixa-grupo" aria-hidden="true">
-          <span>Moda</span>
-          <span>Barbearias</span>
-          <span>Estética</span>
-          <span>Celulares</span>
-          <span>Padarias</span>
-          <span>Pet shops</span>
-          <span>Docerias</span>
-          <span>Oficinas</span>
-          <span>Perfumarias</span>
-          <span>Óticas</span>
-          <span>Restaurantes</span>
-          <span>Papelarias</span>
-        </div>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
+
+  <!-- ================= PROBLEMA ================= -->
+  <section class="problema">
+    <div class="wrap">
+      <h2 class="reveal">Você não tem problema de cliente. <span class="coral">Tem problema de conversa.</span></h2>
+      <div class="pain-list">
+        <article class="pain reveal">
+          <span class="pain-num">01</span>
+          <h3>“Qual o preço?”</h3>
+          <p>O cliente vê a foto no Instagram, pergunta no direct ou no WhatsApp e some enquanto espera a resposta. A venda esfria antes de começar.</p>
+        </article>
+        <article class="pain reveal">
+          <span class="pain-num">02</span>
+          <h3>Você vira atendente em tempo integral</h3>
+          <p>Foto, tamanho, cor, entrega, forma de pagamento — a mesma conversa repetida dezenas de vezes, inclusive fora do horário da loja.</p>
+        </article>
+        <article class="pain reveal">
+          <span class="pain-num">03</span>
+          <h3>Quem responde primeiro, vende</h3>
+          <p>Enquanto você está ocupado no balcão, a loja do lado responde em dois minutos e fecha o pedido que era seu.</p>
+        </article>
+      </div>
+      <div class="pain-close reveal">
+        <p>A vitrine responde o básico por você. <b>Você só entra na conversa pra fechar.</b></p>
+        <a class="btn btn-zap" href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev%21%20Quero%20vender%20assim%20tamb%C3%A9m.%20Pode%20me%20passar%20os%20detalhes%3F" target="_blank" rel="noopener"><svg><use href="#zap"/></svg> Quero vender assim também</a>
       </div>
     </div>
   </section>
 
-  <section id="exemplos" class="secao">
-    <div class="container">
-      <span class="rotulo">Exemplos reais</span>
-      <h2>Teste no seu celular, do jeito que seu cliente vai ver</h2>
-      <p class="secao-sub">Estes são só exemplos. Na sua página, você escolhe o que mostrar: produtos, serviços, combos e horários, do seu ramo e do seu jeito.</p>
+  <!-- ================= NICHOS ================= -->
+  <section class="nichos grain" id="nichos">
+    <div class="wrap">
+      <h2 class="reveal">Uma vitrine com a cara <span class="coral">do seu negócio</span></h2>
+      <p class="lead reveal">Nada de modelo igual pra todo mundo: cores, produtos e textos pensados pro que você vende. Dá uma olhada nos exemplos:</p>
 
-      <div class="cartoes">
-        <article class="cartao vidro">
-          <span class="cartao-icone" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          </span>
-          <h3>Roupas e calçados</h3>
-          <p>Vitrine de presentes com tamanhos, preço "de/por" e compra direta no WhatsApp.</p>
-
-          <div class="cartao-detalhe" id="detalhe-moda" aria-hidden="true">
-            <div>
-              <ul class="cartao-detalhe-lista">
-                <li>Filtros rápidos por categoria de presente</li>
-                <li>Seletor de tamanho já enviado na mensagem</li>
-                <li>Política de troca e entrega destacada</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="cartao-acoes">
-            <a class="btn btn-exemplo" href="moda.html">
-              <span class="btn-texto">
-                Abrir exemplo
-                <svg class="seta-exemplo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </span>
-            </a>
-            <button type="button" class="btn btn-expandir" data-expandir="detalhe-moda" aria-expanded="false" aria-controls="detalhe-moda">
-              <span class="icone-estado" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              </span>
-              <span class="expandir-texto">Detalhes</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="cartao vidro cartao-destaque">
-          <span class="selo selo-pequeno">Mais procurado</span>
-          <span class="cartao-icone" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-          </span>
-          <h3>Estética e barbearias</h3>
-          <p>Pacotes, vale-presente e botão de agendamento com mensagem pronta.</p>
-
-          <div class="cartao-detalhe" id="detalhe-estetica" aria-hidden="true">
-            <div>
-              <ul class="cartao-detalhe-lista">
-                <li>Combos de corte, barba e procedimentos</li>
-                <li>Vale-presente com valor fechado</li>
-                <li>Agendamento direto com dia de preferência</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="cartao-acoes">
-            <a class="btn btn-exemplo" href="estetica.html">
-              <span class="btn-texto">
-                Abrir exemplo
-                <svg class="seta-exemplo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </span>
-            </a>
-            <button type="button" class="btn btn-expandir" data-expandir="detalhe-estetica" aria-expanded="false" aria-controls="detalhe-estetica">
-              <span class="icone-estado" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              </span>
-              <span class="expandir-texto">Detalhes</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="cartao vidro">
-          <span class="cartao-icone" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </span>
-          <h3>Celulares e acessórios</h3>
-          <p>Combo em destaque, queima de estoque e perguntas frequentes respondidas.</p>
-
-          <div class="cartao-detalhe" id="detalhe-celulares" aria-hidden="true">
-            <div>
-              <ul class="cartao-detalhe-lista">
-                <li>Vitrine de películas, capas e carregadores</li>
-                <li>Bloco de garantia e assistência técnica</li>
-                <li>Perguntas comuns para reduzir curiosos</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="cartao-acoes">
-            <a class="btn btn-exemplo" href="celulares.html">
-              <span class="btn-texto">
-                Abrir exemplo
-                <svg class="seta-exemplo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </span>
-            </a>
-            <button type="button" class="btn btn-expandir" data-expandir="detalhe-celulares" aria-expanded="false" aria-controls="detalhe-celulares">
-              <span class="icone-estado" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              </span>
-              <span class="expandir-texto">Detalhes</span>
-            </button>
-          </div>
-        </article>
-      </div>
-
-      <p class="nota">Seu ramo é outro? A página se adapta ao que você vende. <button type="button" class="nota-gatilho" id="abrir-modal-ramo">Me conta qual é o seu</button>.</p>
-    </div>
-  </section>
-
-  <section id="como-funciona" class="secao">
-    <div class="container">
-      <div class="fluxo-cabecalho">
-        <div>
-          <span class="rotulo">Como funciona</span>
-          <h2>Três passos e sua loja está no ar</h2>
-        </div>
-        <p class="fluxo-resumo">Processo enxuto, sem reuniões longas nem burocracia. Você resolve tudo direto pelo WhatsApp.</p>
-      </div>
-
-      <div class="fluxo">
-        <div class="fluxo-trilha" aria-hidden="true">
-          <div class="fluxo-progresso" id="fluxo-progresso"></div>
-        </div>
-
-        <ol class="fluxo-lista">
-          <li class="fluxo-item passo-ativo" data-passo="1" tabindex="0">
-            <div class="fluxo-topo">
-              <span class="fluxo-no">01</span>
-              <span class="fluxo-prazo">Dia 1</span>
-            </div>
-            <div class="fluxo-corpo">
-              <h3>Você me manda o básico</h3>
-              <p>Logo, fotos, produtos ou serviços e preços. Pelo WhatsApp mesmo, sem formulário chato.</p>
-              <span class="fluxo-meta">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Envio rápido na conversa
-              </span>
-            </div>
-          </li>
-
-          <li class="fluxo-item" data-passo="2" tabindex="0">
-            <div class="fluxo-topo">
-              <span class="fluxo-no">02</span>
-              <span class="fluxo-prazo">3 a 7 dias úteis</span>
-            </div>
-            <div class="fluxo-corpo">
-              <h3>Eu monto sua página</h3>
-              <p>Crio o visual com as cores da sua marca, vitrine organizada e botões já ligados no seu WhatsApp.</p>
-              <span class="fluxo-meta">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Revisão antes de publicar
-              </span>
-            </div>
-          </li>
-
-          <li class="fluxo-item" data-passo="3" tabindex="0">
-            <div class="fluxo-topo">
-              <span class="fluxo-no">03</span>
-              <span class="fluxo-prazo">No ar</span>
-            </div>
-            <div class="fluxo-corpo">
-              <h3>Você divulga e vende</h3>
-              <p>Coloca o link na bio do Instagram e nos stories. O cliente escolhe e já cai na conversa pronto pra fechar.</p>
-              <span class="fluxo-meta">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Link pronto pra bio e stories
-              </span>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="preco" class="secao">
-    <div class="container">
-      <div class="planos-cabecalho">
-        <div>
-          <span class="rotulo">Planos fechados</span>
-          <h2>Escolha o formato ideal pra sua loja</h2>
-        </div>
-        <p class="planos-sub">Comece com uma vitrine pronta sem mensalidade ou escolha a versão editável para atualizar preços e fotos pelo celular.</p>
-      </div>
-
-      <div class="planos-grade">
-        <article class="plano vidro">
-          <div class="plano-topo">
-            <span class="plano-etiqueta">Lançamento para primeiros clientes</span>
-          </div>
-
-          <div class="plano-cabeca">
-            <h3>Vitrine Pronta</h3>
-            <p>Ideal para campanhas sazonais, barbearias, estética e comércios que mudam pouca coisa durante o mês.</p>
-          </div>
-
-          <div class="plano-preco-box">
-            <p class="preco"><span class="preco-de">R$ 300</span>R$ 250</p>
-            <span class="plano-condicao">Pagamento único na criação, sem mensalidade</span>
-          </div>
-
-          <ul class="lista-check">
-            <li>
-              <span class="check-caixa" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Página personalizada com a cara da sua loja
-            </li>
-            <li>
-              <span class="check-caixa" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Botões de WhatsApp com mensagem pronta por item
-            </li>
-            <li>
-              <span class="check-caixa" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Hospedagem estática gratuita em link pronto para divulgação
-            </li>
-            <li>
-              <span class="check-caixa" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Pronta em 3 a 5 dias úteis e adaptada para qualquer celular
-            </li>
-            <li>
-              <span class="check-caixa" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Ajustes de texto e preço combinados na entrega
-            </li>
-          </ul>
-
-          <div class="plano-rodape">
-            <a class="btn btn-zap btn-grande btn-bloco" data-magnetico data-pulso href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev!%20Quero%20o%20plano%20Vitrine%20Pronta%20por%20R%24%20250." target="_blank" rel="noopener noreferrer">
-              <span class="btn-texto">Escolher Vitrine Pronta</span>
-            </a>
-            <small class="oferta-nota">Depois dos primeiros clientes, volta a R$ 300.</small>
-          </div>
-        </article>
-
-        <article class="plano plano-destaque vidro">
-          <div class="plano-topo">
-            <span class="plano-etiqueta">Autonomia total</span>
-          </div>
-
-          <div class="plano-cabeca">
-            <h3>Vitrine Editável</h3>
-            <p>Para lojas que renovam estoque, fotos e promoções toda semana e querem editar tudo sozinhas pelo celular.</p>
-          </div>
-
-          <div class="plano-preco-box">
-            <p class="preco"><span class="preco-de">R$ 590</span>R$ 490</p>
-            <span class="plano-condicao">Pagamento único de criação com painel administrativo</span>
-          </div>
-
-          <ul class="lista-check">
-            <li>
-              <span class="check-caixa" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Tudo o que está incluso na Vitrine Pronta
-            </li>
-            <li>
-              <span class="check-caixa check-extra" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Painel exclusivo com login e senha só da sua loja
-            </li>
-            <li>
-              <span class="check-caixa check-extra" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Adicione, edite ou pause produtos em poucos segundos
-            </li>
-            <li>
-              <span class="check-caixa check-extra" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Troque fotos com enquadramento travado sem quebrar o visual
-            </li>
-            <li>
-              <span class="check-caixa check-extra" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Atualize preços, banners e avisos direto do celular
-            </li>
-            <li>
-              <span class="check-caixa check-extra" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
-              Entrega em 5 a 7 dias úteis com vídeo rápido de uso
-            </li>
-          </ul>
-
-          <div class="plano-rodape">
-            <a class="btn btn-zap btn-grande btn-bloco" data-magnetico data-pulso href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev!%20Quero%20o%20plano%20Vitrine%20Edit%C3%A1vel%20com%20painel%20por%20R%24%20490." target="_blank" rel="noopener noreferrer">
-              <span class="btn-texto">Quero a Vitrine Editável</span>
-            </a>
-            <small class="oferta-nota">Você edita o conteúdo livremente enquanto o design segue protegido.</small>
-          </div>
-        </article>
-      </div>
-
-      <div class="planos-info vidro">
-        <div class="planos-info-item">
-          <span class="planos-info-icone" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          </span>
-          <div>
-            <strong>Domínio próprio (.com.br) opcional</strong>
-            <p>Quer usar um endereço exclusivo como sualoja.com.br? Ele fica registrado direto no seu nome, pago à parte ao órgão de registro, e eu faço toda a ligação técnica.</p>
-          </div>
-        </div>
-
-        <div class="planos-info-item">
-          <span class="planos-info-icone" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
-          </span>
-          <div>
-            <strong>Prefere que eu atualize pra você?</strong>
-            <p>Se quiser trocar campanhas, banners ou preços depois sem mexer em painel, dá para contratar alterações avulsas ou acompanhamento mensal sob demanda.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="duvidas" class="secao">
-    <div class="container estreito">
-      <span class="rotulo">Dúvidas comuns</span>
-      <h2>Perguntas de quem está começando</h2>
-
-      <details class="vidro">
-        <summary>Preciso pagar todo mês?</summary>
-        <p>Na Vitrine Pronta, não: você paga uma vez pela criação e usa a hospedagem estática gratuita. Na Vitrine Editável, a criação também é pagamento único e a base gratuita costuma atender bem comércios locais com acesso moderado; um plano próprio do banco só entra em cena se a loja crescer bastante ou precisar de recursos avançados.</p>
-      </details>
-
-      <details class="vidro">
-        <summary>Como funciona para editar fotos e preços sozinho?</summary>
-        <p>No plano Vitrine Editável, você recebe um painel fechado com login e senha. Por lá você troca texto, preço, foto ou pausa itens fora de estoque direto do celular, enquanto o visual continua travado para nada sair do lugar.</p>
-      </details>
-
-      <details class="vidro">
-        <summary>Posso usar um endereço .com.br com o nome da minha loja?</summary>
-        <p>Sim. Você registra o domínio diretamente no seu CPF ou CNPJ pagando a anuidade do registro, garantindo que a marca fique no seu nome, e eu cuido de toda a configuração para ligar o endereço à sua página.</p>
-      </details>
-
-      <details class="vidro">
-        <summary>Meu ramo não está nos exemplos. Serve pra mim?</summary>
-        <p>Serve. Os exemplos são só pra você ver funcionando. A estrutura da página é adaptada para o que você vende, seja produto, combo ou serviço.</p>
-      </details>
-
-      <details class="vidro">
-        <summary>Em quanto tempo fica pronta?</summary>
-        <p>De 3 a 5 dias úteis para a Vitrine Pronta e de 5 a 7 dias úteis para a Vitrine Editável com painel, contados após o envio da logo, fotos e preços.</p>
-      </details>
-
-      <details class="vidro">
-        <summary>E depois da campanha?</summary>
-        <p>A página continua sua. Você pode atualizar a campanha pelo painel (na Vitrine Editável) ou combinar a troca de campanha comigo e seguir vendendo o ano todo.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="cta-final">
-    <div class="container">
-      <div class="cta-caixa vidro">
-        <h2>Quer ver qual formato combina mais com a sua loja?</h2>
-        <p>Me chama no WhatsApp, me conta seu ramo e eu te mostro o caminho mais simples. Sem compromisso.</p>
-        <a class="btn btn-zap btn-grande" data-magnetico data-pulso href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev!%20Quero%20ver%20qual%20plano%20combina%20mais%20com%20a%20minha%20loja." target="_blank" rel="noopener noreferrer">
-          <span class="btn-texto">Chamar no WhatsApp</span>
+      <div class="fan reveal">
+        <a class="fan-card fan-moda" href="moda.html" target="_blank" rel="noopener noreferrer" aria-label="Ver a vitrine de exemplo de moda">
+          <svg class="fan-bolt" aria-hidden="true"><use href="#bolt"/></svg>
+          <span class="fan-icon"><svg aria-hidden="true"><use href="#shirt"/></svg></span>
+          <h3>Moda</h3>
+          <p>Coleção com foto, tamanho e preço na tela. O cliente monta o pedido sem te chamar pra perguntar.</p>
+          <span class="fan-link">Ver a vitrine de exemplo <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fan-card fan-estetica" href="estetica.html" target="_blank" rel="noopener noreferrer" aria-label="Ver a vitrine de exemplo de estética e barbearia">
+          <svg class="fan-bolt" aria-hidden="true"><use href="#bolt"/></svg>
+          <span class="fan-icon"><svg aria-hidden="true"><use href="#scissors"/></svg></span>
+          <h3>Estética &amp; barbearia</h3>
+          <p>Serviços e combos com preço fechado. O cliente escolhe e chama já sabendo quanto vai pagar.</p>
+          <span class="fan-link">Ver a vitrine de exemplo <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="fan-card fan-cel" href="celulares.html" target="_blank" rel="noopener noreferrer" aria-label="Ver a vitrine de exemplo de celulares">
+          <svg class="fan-bolt" aria-hidden="true"><use href="#bolt"/></svg>
+          <span class="fan-icon"><svg aria-hidden="true"><use href="#phone-icon"/></svg></span>
+          <h3>Celulares</h3>
+          <p>Aparelhos, acessórios e assistência com valor na tela. Menos “quanto custa?”, mais pedido fechado.</p>
+          <span class="fan-link">Ver a vitrine de exemplo <span aria-hidden="true">→</span></span>
         </a>
       </div>
+      <p class="fan-note reveal">Toque num card pra abrir a vitrine de exemplo de verdade, do jeitinho que o cliente vê.</p>
+
+    </div>
+  </section>
+
+  <!-- ================= COMO FUNCIONA ================= -->
+  <section class="como" id="como-funciona">
+    <svg class="como-bolt" aria-hidden="true"><use href="#bolt"/></svg>
+    <div class="wrap">
+      <h2 class="reveal">Do “oi, tem foto?” pro <span class="coral">pedido pronto</span> em 3 passos</h2>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num">1</span>
+          <h3>Você manda o material</h3>
+          <p>Fotos dos produtos, preços e o nome da loja. Se não tiver foto boa, a gente orienta como tirar com o próprio celular.</p>
+        </article>
+        <article class="step reveal d1">
+          <span class="step-num">2</span>
+          <h3>A vitrine fica pronta</h3>
+          <p>Montamos a página com a identidade da sua loja e o botão de pedido apontando pro seu número. Você revisa e aprova.</p>
+        </article>
+        <article class="step reveal d2">
+          <span class="step-num">3</span>
+          <h3>O pedido chega pronto</h3>
+          <p>O cliente escolhe na vitrine e a mensagem chega no seu WhatsApp com produto, tamanho e valor. Você só confirma e entrega.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLANOS ================= -->
+  <section class="planos grain" id="planos">
+    <div class="wrap">
+      <h2 class="reveal">Preço fechado, <span class="coral">sem surpresa</span></h2>
+      <p class="lead reveal">Dois caminhos: a gente monta e entrega, ou monta e você edita quando quiser.</p>
+
+      <div class="plan-grid">
+        <article class="plan reveal">
+          <h3>Vitrine Pronta</h3>
+          <p class="plan-for">Pra quem quer começar a vender online sem mexer em nada.</p>
+          <div class="plan-price">
+            <span class="from">R$ 300</span>
+            <span class="value"><small>R$</small> 250</span>
+          </div>
+          <span class="plan-promo">Valor promocional</span>
+          <ul>
+            <li><svg><use href="#bolt"/></svg> Página com seus produtos, fotos e preços</li>
+            <li><svg><use href="#bolt"/></svg> Botão de pedido direto pro seu WhatsApp</li>
+            <li><svg><use href="#bolt"/></svg> Link pronto pra bio do Instagram e status</li>
+            <li><svg><use href="#bolt"/></svg> Visual com as cores da sua loja</li>
+            <li><svg><use href="#bolt"/></svg> Funciona em qualquer celular</li>
+          </ul>
+          <a class="btn btn-dark" href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev%21%20Quero%20o%20plano%20Vitrine%20Pronta%20por%20R%24%20250." target="_blank" rel="noopener"><svg><use href="#zap"/></svg> Começar com a Pronta</a>
+        </article>
+
+        <article class="plan featured reveal d1">
+          <span class="plan-flag"><svg><use href="#bolt"/></svg> Pra quem troca produto toda semana</span>
+          <h3>Vitrine Editável</h3>
+          <p class="plan-for">Tudo da Pronta, mais o controle na sua mão.</p>
+          <div class="plan-price">
+            <span class="from">R$ 590</span>
+            <span class="value"><small>R$</small> 490</span>
+          </div>
+          <span class="plan-promo">Valor promocional</span>
+          <ul>
+            <li><svg><use href="#bolt"/></svg> Tudo que tem na Vitrine Pronta</li>
+            <li><svg><use href="#bolt"/></svg> Painel com login pra editar você mesmo</li>
+            <li><svg><use href="#bolt"/></svg> Troque foto, preço e produto em minutos</li>
+            <li><svg><use href="#bolt"/></svg> Atualize promoções sem depender de ninguém</li>
+            <li><svg><use href="#bolt"/></svg> Sem precisar saber nada de tecnologia</li>
+          </ul>
+          <a class="btn btn-zap" href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev%21%20Quero%20o%20plano%20Vitrine%20Edit%C3%A1vel%20com%20painel%20por%20R%24%20490." target="_blank" rel="noopener"><svg><use href="#zap"/></svg> Quero a Editável</a>
+        </article>
+      </div>
+      <div class="extras">
+        <article class="extra reveal">
+          <span class="extra-icon"><svg aria-hidden="true"><use href="#bolt"/></svg></span>
+          <div>
+            <h3>Domínio .com.br no seu nome</h3>
+            <p>Quer um endereço próprio, tipo sualoja.com.br? É opcional: a gente registra e configura o domínio no seu nome, pra vitrine ficar com a sua cara até no link.</p>
+          </div>
+        </article>
+        <article class="extra reveal d1">
+          <span class="extra-icon"><svg aria-hidden="true"><use href="#bolt"/></svg></span>
+          <div>
+            <h3>Alterações feitas pra você</h3>
+            <p>Precisa trocar produto, foto ou preço e não quer mexer em nada? Chama no WhatsApp que a gente atualiza manualmente pra você, sob demanda.</p>
+          </div>
+        </article>
+      </div>
+      <p class="plan-note reveal">Não sabe qual combina com a sua loja? Chama no WhatsApp que a gente indica pelo seu ritmo de troca de produtos — sem empurrar o plano maior.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2 class="reveal">Antes de <span class="coral">chamar no zap</span></h2>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary><svg class="q-bolt"><use href="#bolt"/></svg> Preciso entender de tecnologia?<span class="plus">+</span></summary>
+          <div class="answer"><p>Não. Você manda fotos e preços pelo WhatsApp e recebe o link pronto. No plano Editável, o painel foi feito pra ser simples: trocar uma foto ou um preço leva minutos, direto do celular e computador.</p></div>
+        </details>
+        <details class="reveal">
+          <summary><svg class="q-bolt"><use href="#bolt"/></svg> Como o pedido chega pra mim?<span class="plus">+</span></summary>
+          <div class="answer"><p>O cliente escolhe o produto na vitrine e toca em pedir. Abre o WhatsApp dele com a mensagem já escrita — produto, tamanho e valor. Você só confirma disponibilidade, pagamento e entrega, como já faz hoje.</p></div>
+        </details>
+        <details class="reveal">
+          <summary><svg class="q-bolt"><use href="#bolt"/></svg> Depois de pronta, a vitrine continua no ar?<span class="plus">+</span></summary>
+          <div class="answer"><p>Continua. A vitrine é da sua loja e segue no ar funcionando: você divulga o link onde quiser e os pedidos continuam chegando no seu WhatsApp.</p></div>
+        </details>
+        <details class="reveal">
+          <summary><svg class="q-bolt"><use href="#bolt"/></svg> Minha loja não é de moda, estética nem celular. Serve pra mim?<span class="plus">+</span></summary>
+          <div class="answer"><p>Serve pra qualquer comércio que vende pelo WhatsApp: papelaria, pet shop, doceria, loja de bairro. Os três exemplos são os formatos mais pedidos, mas a vitrine se adapta ao que você vende.</p></div>
+        </details>
+        <details class="reveal">
+          <summary><svg class="q-bolt"><use href="#bolt"/></svg> Preciso ter Instagram da loja?<span class="plus">+</span></summary>
+          <div class="answer"><p>Não precisa. Se você já tem Instagram, ótimo: o link da vitrine vai na bio e nos stories, e isso ajuda bastante. Se não tem, tudo bem também — dá pra mandar o link pelo status do WhatsApp, colar um QR code no balcão da loja ou enviar direto pros seus clientes.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA FINAL ================= -->
+  <section class="final grain">
+    <svg class="final-bolt" aria-hidden="true"><use href="#bolt"/></svg>
+    <div class="wrap">
+      <h2 class="reveal">Sua loja vendendo <span class="outline">o ano todo</span></h2>
+      <p class="reveal">Cada vitrine é montada uma a uma, com a cara da sua loja. Chama agora e comece a vender sem ficar refém do celular.</p>
+      <a class="btn btn-final reveal" href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev%21%20Quero%20saber%20sobre%20os%20planos%20de%20p%C3%A1gina%20para%20minha%20loja." target="_blank" rel="noopener"><svg><use href="#zap"/></svg> Chamar no WhatsApp agora</a>
+      <p class="mono-note reveal">Resposta no horário comercial, de onde você estiver.</p>
     </div>
   </section>
 </main>
 
-<footer class="rodape">
-  <div class="container rodape-interno">
-    <span class="logo">Impulso Dev</span>
-    <nav aria-label="Exemplos">
-      <a href="moda.html">Moda</a>
-      <a href="estetica.html">Estética</a>
-      <a href="celulares.html">Celulares</a>
-    </nav>
-    <p>&copy; 2026 Impulso Dev</p>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#topo" aria-label="Voltar ao topo">
+      <span class="logo-mark"><svg><use href="#bolt"/></svg></span>
+      <span class="logo-name">Impulso<em>Dev</em></span>
+    </a>
+    <small>Vitrines online pra comércios locais venderem pelo WhatsApp.</small>
   </div>
 </footer>
 
-<a class="btn btn-zap btn-fixo" data-pulso href="#preco">
-  <span class="btn-texto">Ver planos <span class="btn-preco">R$ 250</span></span>
-</a>
-
-<div class="modal-overlay" id="modal-ramo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
-  <div class="modal-caixa">
-    <div class="modal-topo">
-      <div>
-        <span class="rotulo" style="margin-bottom: 6px;">Atendimento rápido</span>
-        <h3 id="modal-titulo" style="font-size: 1.4rem;">Qual é o ramo da sua loja?</h3>
-      </div>
-      <button type="button" class="modal-fechar" id="fechar-modal-ramo" aria-label="Fechar janela">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-    </div>
-
-    <p class="modal-desc">Escolha uma opção ou digite livremente. A mensagem já sai pronta para o WhatsApp.</p>
-
-    <div class="modal-chips" role="group" aria-label="Sugestões de ramo">
-      <button type="button" class="modal-chip" data-chip="Padaria ou doceria">Padaria / Doceria</button>
-      <button type="button" class="modal-chip" data-chip="Pet shop">Pet shop</button>
-      <button type="button" class="modal-chip" data-chip="Oficina ou autopeças">Oficina</button>
-      <button type="button" class="modal-chip" data-chip="Loja de presentes">Presentes</button>
-      <button type="button" class="modal-chip" data-chip="Prestação de serviços">Serviços</button>
-    </div>
-
-    <label class="modal-label" for="input-ramo">Seu ramo ou nome da loja</label>
-    <input class="modal-campo" id="input-ramo" type="text" placeholder="Ex.: Doceria da Ana, Barbearia Centro..." autocomplete="off">
-
-    <div class="modal-previa" id="previa-mensagem">
-      Olá Impulso Dev! Meu ramo é outro e quero saber como ficaria a página da minha loja.
-    </div>
-
-    <div class="modal-acoes">
-      <a class="btn btn-zap" id="link-modal-zap" data-pulso href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev!%20Meu%20ramo%20%C3%A9%20outro%20e%20quero%20saber%20como%20ficaria%20a%20p%C3%A1gina%20da%20minha%20loja." target="_blank" rel="noopener noreferrer">
-        <span class="btn-texto">Enviar no WhatsApp</span>
-      </a>
-      <button type="button" class="btn btn-vidro" id="cancelar-modal-ramo">Voltar</button>
-    </div>
-  </div>
+<div class="mobile-cta">
+  <a class="btn btn-zap" href="https://wa.me/5531997125387?text=Ol%C3%A1%20Impulso%20Dev%21%20Quero%20saber%20sobre%20os%20planos%20de%20p%C3%A1gina%20para%20minha%20loja." target="_blank" rel="noopener"><svg><use href="#zap"/></svg> Quero minha vitrine — a partir de R$ 250</a>
 </div>
 
-<div class="barra-rolagem" aria-hidden="true"></div>
-
-<script>
-(function () {
-  var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ponteiroFino = window.matchMedia('(pointer: fine)').matches;
-
-  /* 0. Toggle de tema (escuro / claro) com thumb elastico e persistencia */
-  var temaToggle = document.getElementById('tema-toggle');
-  var temaThumb = document.getElementById('tema-thumb');
-  var temaIcone = document.getElementById('tema-icone');
-  var iconeSol = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
-  var iconeLua = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-  var timerTema = null;
-
-  function sincronizarTemaUI(tema, animarThumb) {
-    var ehClaro = tema === 'light';
-    document.documentElement.setAttribute('data-theme', tema);
-    if (temaToggle) {
-      temaToggle.setAttribute('aria-checked', ehClaro ? 'true' : 'false');
-    }
-    if (temaIcone) {
-      temaIcone.innerHTML = ehClaro ? iconeSol : iconeLua;
-    }
-    if (animarThumb && temaThumb && !reduzMovimento && typeof temaThumb.animate === 'function') {
-      var frames = ehClaro
-        ? [
-            { transform: 'translateX(0) scaleX(1)', width: '28px' },
-            { transform: 'translateX(10px) scaleX(1.18)', width: '42px', offset: 0.48 },
-            { transform: 'translateX(30px) scaleX(1)', width: '28px' }
-          ]
-        : [
-            { transform: 'translateX(30px) scaleX(1)', width: '28px' },
-            { transform: 'translateX(10px) scaleX(1.18)', width: '42px', offset: 0.48 },
-            { transform: 'translateX(0) scaleX(1)', width: '28px' }
-          ];
-      temaThumb.animate(frames, { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-    }
-  }
-
-  var temaInicial = document.documentElement.getAttribute('data-theme') || 'dark';
-  sincronizarTemaUI(temaInicial, false);
-
-  if (temaToggle) {
-    temaToggle.addEventListener('click', function () {
-      registrarInteracao();
-      var atual = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      var proximo = atual === 'light' ? 'dark' : 'light';
-
-      document.documentElement.classList.add('trocando-tema');
-      sincronizarTemaUI(proximo, true);
-
-      if (temaIcone) {
-        temaIcone.classList.add('trocando');
-        setTimeout(function () {
-          temaIcone.classList.remove('trocando');
-        }, reduzMovimento ? 0 : 120);
-      }
-
-      try {
-        localStorage.setItem('impulso-tema', proximo);
-      } catch (e) {}
-
-      clearTimeout(timerTema);
-      timerTema = setTimeout(function () {
-        document.documentElement.classList.remove('trocando-tema');
-      }, 360);
-    });
-  }
-
-  /* 1. Animacoes adaptativas: suaviza transicoes em interacoes repetidas */
-  var interacoesRecentes = 0;
-  var timerAdaptativo = null;
-
-  function registrarInteracao() {
-    interacoesRecentes += 1;
-    if (interacoesRecentes >= 6) {
-      document.body.classList.add('modo-adaptativo');
-    }
-    clearTimeout(timerAdaptativo);
-    timerAdaptativo = setTimeout(function () {
-      interacoesRecentes = 0;
-      document.body.classList.remove('modo-adaptativo');
-    }, 6500);
-  }
-
-  /* 2. Reflexo especular dinamico no vidro (.vidro) */
-  if (ponteiroFino && !reduzMovimento) {
-    document.querySelectorAll('.vidro').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      }, { passive: true });
-    });
-  }
-
-  /* 3. Movimento 3D + animacao viva do chat no mockup do celular */
-  var areaCelular = document.getElementById('hero-visual');
-  var palcoCelular = document.getElementById('palco-celular');
-  var bolhas = document.querySelectorAll('.celular-chat .bolha');
-  var digitando = document.getElementById('indicador-digitando');
-  var btnEnviarChat = document.getElementById('btn-enviar-chat');
-  var campoChat = document.getElementById('campo-chat');
-
-  if (areaCelular && palcoCelular && ponteiroFino && !reduzMovimento) {
-    areaCelular.addEventListener('pointermove', function (e) {
-      var r = areaCelular.getBoundingClientRect();
-      var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      var limite = document.body.classList.contains('modo-adaptativo') ? 4 : 8.5;
-      palcoCelular.style.setProperty('--rx', (-ny * limite).toFixed(2) + 'deg');
-      palcoCelular.style.setProperty('--ry', (nx * limite).toFixed(2) + 'deg');
-    }, { passive: true });
-
-    areaCelular.addEventListener('pointerleave', function () {
-      palcoCelular.style.setProperty('--rx', '0deg');
-      palcoCelular.style.setProperty('--ry', '0deg');
-    });
-  }
-
-  function pulsarEnvioChat() {
-    if (!btnEnviarChat) return;
-    btnEnviarChat.classList.add('enviando');
-    setTimeout(function () {
-      btnEnviarChat.classList.remove('enviando');
-    }, 260);
-  }
-
-  if (bolhas.length) {
-    if (reduzMovimento) {
-      bolhas.forEach(function (b) { b.classList.add('visivel'); });
-    } else {
-      var timersChat = [];
-      function agendarChat(fn, tempo) {
-        timersChat.push(setTimeout(fn, tempo));
-      }
-
-      function rodarSequenciaChat() {
-        timersChat.forEach(clearTimeout);
-        timersChat = [];
-
-        bolhas.forEach(function (b) { b.classList.remove('visivel'); });
-        if (digitando) digitando.classList.remove('ativo');
-        if (campoChat) campoChat.textContent = 'Mensagem';
-
-        agendarChat(function () {
-          if (bolhas[0]) bolhas[0].classList.add('visivel');
-        }, 350);
-
-        agendarChat(function () {
-          if (digitando) digitando.classList.add('ativo');
-          if (campoChat) campoChat.textContent = 'Digitando resposta...';
-        }, 1250);
-
-        agendarChat(function () {
-          if (digitando) digitando.classList.remove('ativo');
-          if (campoChat) campoChat.textContent = 'Mensagem';
-          if (bolhas[1]) bolhas[1].classList.add('visivel');
-          pulsarEnvioChat();
-        }, 2550);
-
-        agendarChat(function () {
-          if (bolhas[2]) bolhas[2].classList.add('visivel');
-        }, 3800);
-
-        agendarChat(rodarSequenciaChat, 8400);
-      }
-
-      rodarSequenciaChat();
-    }
-  }
-
-  /* 4. Feedback visual: pulso de confirmacao ao clicar em CTAs */
-  document.querySelectorAll('[data-pulso]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      registrarInteracao();
-      if (reduzMovimento) return;
-      btn.classList.remove('btn-pulso');
-      void btn.offsetWidth;
-      btn.classList.add('btn-pulso');
-    });
-  });
-
-  /* 5. Microinteracao: Botao magnetico nos CTAs principais */
-  if (ponteiroFino && !reduzMovimento) {
-    document.querySelectorAll('[data-magnetico]').forEach(function (btn) {
-      var label = btn.querySelector('.btn-texto');
-      btn.addEventListener('pointermove', function (e) {
-        var r = btn.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2);
-        var dy = e.clientY - (r.top + r.height / 2);
-        var fator = document.body.classList.contains('modo-adaptativo') ? 0.08 : 0.16;
-        btn.style.transform = 'translate3d(' + (dx * fator).toFixed(1) + 'px, ' + (dy * fator).toFixed(1) + 'px, 0)';
-        if (label) {
-          label.style.transform = 'translate3d(' + (dx * fator * 0.65).toFixed(1) + 'px, ' + (dy * fator * 0.65).toFixed(1) + 'px, 0)';
-        }
-      });
-      btn.addEventListener('pointerleave', function () {
-        btn.style.transform = '';
-        if (label) label.style.transform = '';
-      });
-    });
-  }
-
-  /* 6. Microinteracao: Pilula deslizante no menu com stagger de 90ms */
-  var menu = document.querySelector('.menu');
-  var pilula = menu ? menu.querySelector('.menu-pilula') : null;
-  var linksMenu = menu ? Array.prototype.slice.call(menu.querySelectorAll('a')) : [];
-  var ultimoLeft = null;
-
-  function moverPilula(linkAlvo, imediato) {
-    if (!menu || !pilula || !linkAlvo) return;
-    var rMenu = menu.getBoundingClientRect();
-    var rLink = linkAlvo.getBoundingClientRect();
-    if (rLink.width === 0) return;
-
-    var novoLeft = rLink.left - rMenu.left;
-    var novoRight = rMenu.right - rLink.right;
-
-    pilula.style.width = 'auto';
-    if (imediato || reduzMovimento || ultimoLeft === null) {
-      pilula.style.transition = 'none';
-      pilula.style.left = novoLeft + 'px';
-      pilula.style.right = novoRight + 'px';
-      pilula.style.opacity = '1';
-      void pilula.offsetWidth;
-      pilula.style.transition = '';
-    } else {
-      var indoDireita = novoLeft > ultimoLeft;
-      var atraso = document.body.classList.contains('modo-adaptativo') ? '35ms' : '90ms';
-      pilula.style.transition = 'left 260ms cubic-bezier(0.22, 1, 0.36, 1) ' + (indoDireita ? atraso : '0ms') +
-        ', right 260ms cubic-bezier(0.22, 1, 0.36, 1) ' + (indoDireita ? '0ms' : atraso) +
-        ', opacity 180ms ease';
-      pilula.style.left = novoLeft + 'px';
-      pilula.style.right = novoRight + 'px';
-      pilula.style.opacity = '1';
-    }
-    ultimoLeft = novoLeft;
-  }
-
-  if (menu && linksMenu.length) {
-    var linkAtivo = menu.querySelector('a.ativo') || linksMenu[0];
-    moverPilula(linkAtivo, true);
-
-    linksMenu.forEach(function (a) {
-      a.addEventListener('pointerenter', function () { moverPilula(a, false); });
-      a.addEventListener('focus', function () { moverPilula(a, false); });
-      a.addEventListener('click', function () {
-        registrarInteracao();
-        linksMenu.forEach(function (item) { item.classList.remove('ativo'); });
-        a.classList.add('ativo');
-        linkAtivo = a;
-        moverPilula(a, false);
-      });
-    });
-
-    menu.addEventListener('pointerleave', function () {
-      moverPilula(linkAtivo, false);
-    });
-
-    window.addEventListener('resize', function () {
-      moverPilula(linkAtivo, true);
-    });
-
-    if ('IntersectionObserver' in window) {
-      var secoesMenu = linksMenu.map(function (a) {
-        return { link: a, el: document.querySelector(a.getAttribute('href')) };
-      }).filter(function (item) { return item.el; });
-
-      var obsSecoes = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var achado = secoesMenu.find(function (s) { return s.el === entry.target; });
-            if (achado) {
-              linksMenu.forEach(function (item) { item.classList.remove('ativo'); });
-              achado.link.classList.add('ativo');
-              linkAtivo = achado.link;
-              moverPilula(linkAtivo, false);
-            }
-          }
-        });
-      }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 });
-
-      secoesMenu.forEach(function (s) { obsSecoes.observe(s.el); });
-    }
-  }
-
-  /* 7. Continuidade visual + Transicao de estado com desfoque no icone */
-  var iconeMais = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
-  var iconeMenos = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
-
-  document.querySelectorAll('[data-expandir]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      registrarInteracao();
-      var alvo = document.getElementById(btn.getAttribute('data-expandir'));
-      var cartao = btn.closest('.cartao');
-      var icone = btn.querySelector('.icone-estado');
-      var rotulo = btn.querySelector('.expandir-texto');
-      if (!alvo || !cartao) return;
-
-      var abrir = !cartao.classList.contains('cartao-expandido');
-      cartao.classList.toggle('cartao-expandido', abrir);
-      btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
-      alvo.setAttribute('aria-hidden', abrir ? 'false' : 'true');
-
-      if (icone) {
-        icone.classList.add('trocando');
-        setTimeout(function () {
-          icone.innerHTML = abrir ? iconeMenos : iconeMais;
-          icone.classList.remove('trocando');
-        }, reduzMovimento ? 0 : 120);
-      }
-      if (rotulo) {
-        rotulo.textContent = abrir ? 'Ocultar' : 'Detalhes';
-      }
-    });
-  });
-
-  /* 8. Gradiente de meta na linha do tempo editorial */
-  var passos = document.querySelectorAll('.fluxo-item');
-  var barraFluxo = document.getElementById('fluxo-progresso');
-  var percentuaisFluxo = { 1: 18, 2: 54, 3: 100 };
-
-  function ativarPasso(numero) {
-    if (!barraFluxo) return;
-    var pct = percentuaisFluxo[numero] || 18;
-    barraFluxo.style.width = pct + '%';
-    barraFluxo.style.setProperty('--progresso-v', pct + '%');
-    passos.forEach(function (li) {
-      var n = parseInt(li.getAttribute('data-passo'), 10);
-      li.classList.toggle('passo-ativo', n <= numero);
-    });
-  }
-
-  passos.forEach(function (li) {
-    var n = parseInt(li.getAttribute('data-passo'), 10);
-    li.addEventListener('pointerenter', function () { ativarPasso(n); });
-    li.addEventListener('focus', function () { ativarPasso(n); });
-    li.addEventListener('click', function () { registrarInteracao(); ativarPasso(n); });
-  });
-
-  /* 9. Foco visual (Modal com overlay escurecido) + Lei de Postel na entrada do ramo */
-  var modal = document.getElementById('modal-ramo');
-  var btnAbrirModal = document.getElementById('abrir-modal-ramo');
-  var btnFecharModal = document.getElementById('fechar-modal-ramo');
-  var btnCancelarModal = document.getElementById('cancelar-modal-ramo');
-  var inputRamo = document.getElementById('input-ramo');
-  var previaMensagem = document.getElementById('previa-mensagem');
-  var linkModalZap = document.getElementById('link-modal-zap');
-  var chips = document.querySelectorAll('.modal-chip');
-  var ultimoFoco = null;
-
-  function atualizarMensagemRamo(valorBruto) {
-    var limpo = (valorBruto || '').replace(/\s+/g, ' ').replace(/^[.,;:\-\s]+|[.,;:\-\s]+$/g, '');
-    var textoFinal = limpo
-      ? 'Olá Impulso Dev! Meu ramo é ' + limpo + ' e quero saber como ficaria a página da minha loja.'
-      : 'Olá Impulso Dev! Meu ramo é outro e quero saber como ficaria a página da minha loja.';
-
-    if (previaMensagem) previaMensagem.textContent = textoFinal;
-    if (linkModalZap) {
-      linkModalZap.href = 'https://wa.me/5531997125387?text=' + encodeURIComponent(textoFinal);
-    }
-  }
-
-  function abrirModal() {
-    if (!modal) return;
-    ultimoFoco = document.activeElement;
-    modal.classList.add('ativo');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    setTimeout(function () {
-      if (inputRamo) inputRamo.focus();
-    }, 120);
-  }
-
-  function fecharModal() {
-    if (!modal) return;
-    modal.classList.remove('ativo');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (ultimoFoco && typeof ultimoFoco.focus === 'function') {
-      ultimoFoco.focus();
-    }
-  }
-
-  if (btnAbrirModal) btnAbrirModal.addEventListener('click', abrirModal);
-  if (btnFecharModal) btnFecharModal.addEventListener('click', fecharModal);
-  if (btnCancelarModal) btnCancelarModal.addEventListener('click', fecharModal);
-
-  if (modal) {
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) fecharModal();
-    });
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && modal.classList.contains('ativo')) {
-      fecharModal();
-    }
-  });
-
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      registrarInteracao();
-      chips.forEach(function (c) { c.classList.remove('ativo'); });
-      chip.classList.add('ativo');
-      var valor = chip.getAttribute('data-chip');
-      if (inputRamo) inputRamo.value = valor;
-      atualizarMensagemRamo(valor);
-    });
-  });
-
-  if (inputRamo) {
-    inputRamo.addEventListener('input', function () {
-      chips.forEach(function (c) { c.classList.remove('ativo'); });
-      atualizarMensagemRamo(inputRamo.value);
-    });
-  }
-
-  /* 10. Registro de interacao nos FAQs */
-  document.querySelectorAll('#duvidas details').forEach(function (det) {
-    det.addEventListener('toggle', registrarInteracao);
-  });
-
-  /* 11. Elasticidade nos limites de rolagem */
-  var principal = document.querySelector('main');
-  var timerElastico = null;
-
-  if (principal && !reduzMovimento) {
-    window.addEventListener('wheel', function (e) {
-      var noTopo = window.scrollY <= 0 && e.deltaY < -18;
-      var noFim = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 2) && e.deltaY > 18;
-      if (!noTopo && !noFim) return;
-
-      principal.classList.toggle('elastico-topo', noTopo);
-      principal.classList.toggle('elastico-fim', noFim);
-      clearTimeout(timerElastico);
-      timerElastico = setTimeout(function () {
-        principal.classList.remove('elastico-topo', 'elastico-fim');
-      }, 220);
-    }, { passive: true });
-  }
-
-  /* 12. Barra de rolagem customizada + cabecalho inteligente */
-  var topo = document.querySelector('.topo');
-  var barra = document.querySelector('.barra-rolagem');
-  var ultimoY = window.scrollY;
-  var temporizador = null;
-  var arrastando = false;
-
-  function atualizarBarra() {
-    if (!barra) return;
-    var alturaPagina = document.documentElement.scrollHeight;
-    var alturaTela = window.innerHeight;
-    var maximo = alturaPagina - alturaTela;
-    if (maximo <= 0) {
-      barra.style.display = 'none';
-      return;
-    }
-    barra.style.display = 'block';
-    var alturaPolegar = Math.max(44, (alturaTela / alturaPagina) * alturaTela);
-    var topoPolegar = (window.scrollY / maximo) * (alturaTela - alturaPolegar);
-    barra.style.height = alturaPolegar + 'px';
-    barra.style.transform = 'translateY(' + topoPolegar + 'px)';
-  }
-
-  function mostrarBarra() {
-    if (!barra) return;
-    barra.classList.add('visivel');
-    clearTimeout(temporizador);
-    temporizador = setTimeout(function () {
-      if (!arrastando) barra.classList.remove('visivel');
-    }, 900);
-  }
-
-  function moverPara(yMouse) {
-    var alturaTela = window.innerHeight;
-    var alturaPolegar = barra.offsetHeight;
-    var proporcao = (yMouse - alturaPolegar / 2) / (alturaTela - alturaPolegar);
-    proporcao = Math.max(0, Math.min(1, proporcao));
-    var maximo = document.documentElement.scrollHeight - alturaTela;
-    window.scrollTo(0, proporcao * maximo);
-  }
-
-  if (barra) {
-    barra.addEventListener('pointerdown', function (e) {
-      arrastando = true;
-      barra.classList.add('arrastando');
-      barra.setPointerCapture(e.pointerId);
-      moverPara(e.clientY);
-    });
-    barra.addEventListener('pointermove', function (e) {
-      if (arrastando) moverPara(e.clientY);
-    });
-    barra.addEventListener('pointerup', function () {
-      arrastando = false;
-      barra.classList.remove('arrastando');
-      mostrarBarra();
-    });
-  }
-
-  atualizarBarra();
-  window.addEventListener('resize', atualizarBarra);
-
-  window.addEventListener('scroll', function () {
-    var y = window.scrollY;
-    atualizarBarra();
-    mostrarBarra();
-
-    if (topo) {
-      if (y < 80 || y < ultimoY - 4) {
-        topo.classList.remove('oculto');
-      } else if (y > ultimoY + 4) {
-        topo.classList.add('oculto');
-      }
-    }
-    ultimoY = y;
-  }, { passive: true });
-})();
-</script>
+<script src="script.js" defer></script>
 </body>
 </html>

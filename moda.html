@@ -22,7 +22,7 @@
   <script src="js/supabase-config.js" defer></script>
   <script src="js/vitrine-dinamica.js" defer></script>
 </head>
-<body class="tema-moda" data-loja-slug="vibe-urbana">
+<body class="tema-moda carregando-loja" data-loja-slug="vibe-urbana">
 
   <div class="fundo" aria-hidden="true">
     <span class="brilho brilho-1"></span>
@@ -147,6 +147,31 @@
 
         <div data-vitrine-filtros></div>
 
+        <div class="cards-flex skeleton-grid" data-skeleton-vitrine aria-hidden="true">
+          <div class="skeleton-card vidro" aria-hidden="true">
+            <div class="skeleton-bloco skeleton-foto"></div>
+            <div class="skeleton-bloco skeleton-linha"></div>
+            <div class="skeleton-bloco skeleton-linha curta"></div>
+            <div class="skeleton-bloco skeleton-preco"></div>
+            <div class="skeleton-bloco skeleton-botao"></div>
+          </div>
+          <div class="skeleton-card vidro" aria-hidden="true">
+            <div class="skeleton-bloco skeleton-foto"></div>
+            <div class="skeleton-bloco skeleton-linha"></div>
+            <div class="skeleton-bloco skeleton-linha curta"></div>
+            <div class="skeleton-bloco skeleton-preco"></div>
+            <div class="skeleton-bloco skeleton-botao"></div>
+          </div>
+          <div class="skeleton-card vidro" aria-hidden="true">
+            <div class="skeleton-bloco skeleton-foto"></div>
+            <div class="skeleton-bloco skeleton-linha"></div>
+            <div class="skeleton-bloco skeleton-linha curta"></div>
+            <div class="skeleton-bloco skeleton-preco"></div>
+            <div class="skeleton-bloco skeleton-botao"></div>
+          </div>
+        </div>
+        <p class="skeleton-status" role="status">Carregando a vitrine...</p>
+
         <div class="cards-flex" data-vitrine-grid>
           <article class="card vidro">
             <div class="card-media visivel">
@@ -210,6 +235,10 @@
         </div>
       </div>
     </section>
+
+    <div class="container skeleton-erro oculto" data-skeleton-erro role="alert">
+      <p>Não conseguimos carregar as ofertas agora. Chama a gente no WhatsApp que a gente te passa os preços e tamanhos.</p>
+    </div>
 
     <section id="vantagens" class="secao">
       <div class="container">
@@ -446,6 +475,50 @@
       }
       ultimoY = y;
     }, { passive: true });
+  })();
+  </script>
+
+  <script>
+  /* Skeleton da vitrine: cobre textos e produtos ate o banco responder.
+     A vitrine dinamica (js/vitrine-dinamica.js) sobrescreve textos data-loja-*
+     e o conteudo de [data-vitrine-grid]; observamos essas mudancas para revelar.
+     Se nada mudar (banco fora do ar ou textos iguais aos do HTML), um prazo
+     maximo revela o conteudo estatico, sem travar no skeleton. */
+  (function () {
+    var corpo = document.body;
+    var grid = document.querySelector('[data-vitrine-grid]');
+    var skeleton = document.querySelector('[data-skeleton-vitrine]');
+    var status = document.querySelector('.skeleton-status');
+    var erro = document.querySelector('[data-skeleton-erro]');
+    var revelado = false;
+    var houveMudanca = false;
+
+    function revelar(comErro) {
+      if (revelado) return;
+      revelado = true;
+      corpo.classList.remove('carregando-loja');
+      if (skeleton) skeleton.remove();
+      if (status) status.remove();
+      if (comErro && erro) erro.classList.remove('oculto');
+      if (observador) observador.disconnect();
+    }
+
+    var observador = null;
+    if ('MutationObserver' in window && grid) {
+      observador = new MutationObserver(function () {
+        houveMudanca = true;
+        /* pequena espera para os textos do hero chegarem junto dos produtos */
+        setTimeout(function () { revelar(false); }, 120);
+      });
+      observador.observe(grid, { childList: true });
+      document.querySelectorAll('[data-loja-selo], [data-loja-titulo], [data-loja-subtitulo], [data-loja-urgencia]').forEach(function (el) {
+        observador.observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    }
+
+    /* Prazo maximo: se o banco nao responder, mostra o conteudo do HTML
+       com aviso amigavel em vez de skeleton eterno. */
+    setTimeout(function () { revelar(!houveMudanca); }, 6000);
   })();
   </script>
 </body>

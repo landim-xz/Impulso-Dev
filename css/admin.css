@@ -775,3 +775,40 @@ html {
   background: transparent;
 
 }
+
+/* ==========================================================================
+   SKELETON DE CARREGAMENTO (lista de produtos vinda do banco)
+   ========================================================================== */
+.skeleton-item {
+  padding: 16px;
+  border-radius: var(--raio-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skeleton-bloco {
+  border-radius: 10px;
+  background: linear-gradient(100deg, rgba(196,181,253,.08) 40%, rgba(196,181,253,.2) 50%, rgba(196,181,253,.08) 60%);
+  background-size: 200% 100%;
+  animation: skeleton-brilho 1.4s ease-in-out infinite;
+}
+.skeleton-foto { aspect-ratio: 16 / 10; }
+.skeleton-linha { height: 15px; }
+.skeleton-linha.curta { width: 55%; }
+.skeleton-botao { height: 38px; border-radius: var(--raio-sm); margin-top: auto; }
+.skeleton-status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@keyframes skeleton-brilho {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bloco { animation: none; }
+}
